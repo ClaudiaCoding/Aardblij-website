@@ -80,6 +80,7 @@ window.AARDBLIJ = {
         'Schilderen tussen Alpacas',
         'Schilderen in de Appelboomgaard',
         'Schilderen in het Voedselbos',
+        'Mixed Media met Natuurmaterialen',
         'Bosbaden',
         'Sieraden Maken',
         'Mozaïeken',
