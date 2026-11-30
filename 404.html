@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Pagina niet gevonden · Aardblij Workshops</title>
+    <!-- Deze pagina verschijnt bij elk adres dat niet bestaat, ook diep in de site (bijv. /a/b/c).
+         Daarom beginnen alle links hier met / -->
+    <link rel="stylesheet" href="/stijl.css?v=20261130-4">
+    <meta name="theme-color" content="#2d5016">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/images/icoon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        /* Alleen voor deze pagina */
+        .niet-gevonden {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .niet-gevonden .inner { max-width: 640px; }
+        .niet-gevonden .page-title { text-wrap: balance; }
+        .niet-gevonden .grote-aardbei {
+            display: block;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 24px;
+            animation: wiebel 2.4s ease-in-out infinite;
+        }
+        .niet-gevonden .foutcode {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #2d5016;
+            margin-bottom: 8px;
+        }
+        .niet-gevonden .intro { margin: 16px auto 32px; }
+        .niet-gevonden .terug { display: block; margin-top: 20px; color: #000000; }
+        .niet-gevonden .terug:hover { color: #2d5016; }
+        @keyframes wiebel {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .niet-gevonden .grote-aardbei { animation: none; }
+        }
+        @media (max-width: 480px) {
+            .niet-gevonden .grote-aardbei { width: 104px; height: 104px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigatie -->
+    <nav>
+        <div class="logo"><a href="/" class="logo-home" title="Naar de homepage"><img src="/images/aardbei.png" alt="Aardblij Workshops, naar de homepage" class="logo-beeld" width="56" height="56"></a><a href="#top" class="logo-tekst" title="Terug naar boven">Aardblij Workshops</a></div>
+        <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/workshops">Workshops</a></li>
+                <li><a href="/prijzen">Prijzen</a></li>
+                <li><a href="/offerte">Offerte</a></li>
+                <li><a href="/faq">FAQ</a></li>
+            </ul>
+            <button type="button" class="cta-button" data-aanvraag>Reserveer</button>
+        </div>
+    </nav>
+
+    <main>
+
+    <section class="niet-gevonden" id="top">
+        <div class="inner">
+            <img class="grote-aardbei" src="/images/aardbei.png" alt="" width="176" height="176">
+            <p class="foutcode">FOUT 404</p>
+            <h1 class="page-title">Oeps, deze pagina bestaat niet</h1>
+            <div class="intro">
+                <p>De pagina die u zoekt is verhuisd of bestaat niet (meer). Misschien zat er een typfout in het adres. Gelukkig valt er bij Aardblij genoeg te ontdekken!</p>
+            </div>
+            <a href="/workshops" class="cta-button groot">Workshops Bekijken</a>
+            <a href="/" class="terug">of ga terug naar de homepage</a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Voettekst -->
+    <footer>
+        <p>&copy; 2026 Aardblij Workshops. Alle rechten voorbehouden.</p>
+        <div class="footer-links">
+            <a href="/privacybeleid">Privacybeleid</a>
+            <a href="/algemene-voorwaarden">Algemene Voorwaarden</a>
+            <a href="/contact">Contact</a>
+            <span>Instagram</span>
+        </div>
+    </footer>
+
+    <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+
+    <script src="/site.js?v=20261130-4"></script>
+    <script src="/reserveer.js?v=20261130-4"></script>
+</body>
+</html>

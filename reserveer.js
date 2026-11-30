@@ -107,7 +107,7 @@
 
             <div class="aanvraag-acties">
                 <button type="submit" class="cta-button" id="aanvraag-verstuur">Aanvraag versturen</button>
-                <p>Wij gebruiken uw gegevens alleen om uw aanvraag te beantwoorden (<a href="privacybeleid">privacybeleid</a>). Op al onze workshops zijn onze <a href="algemene-voorwaarden">algemene voorwaarden</a> van toepassing.</p>
+                <p>Wij gebruiken uw gegevens alleen om uw aanvraag te beantwoorden (<a href="/privacybeleid">privacybeleid</a>). Op al onze workshops zijn onze <a href="/algemene-voorwaarden">algemene voorwaarden</a> van toepassing.</p>
             </div>
             <p class="verzendfout" id="aanvraag-verzendfout" hidden>Het versturen is niet gelukt. Controleer uw internetverbinding en probeer het opnieuw.</p>
         </form>
