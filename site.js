@@ -86,7 +86,8 @@ window.AARDBLIJ = {
         'Mozaïeken',
         'Bedazzelen',
         'Verf Therapie',
-        'Fotoshoot met Telefoon'
+        'Fotoshoot met Telefoon',
+        'Dansworkshop'
         // 'Kerstkransen en Kerststukjes Maken'  (tijdelijk verborgen; weer aanzetten: haal // weg en zet een komma achter de regel erboven)
     ],
 
