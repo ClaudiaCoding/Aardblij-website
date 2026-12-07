@@ -92,7 +92,8 @@ window.AARDBLIJ = {
         'Dansworkshop',
         'AI-workshop',
         'Schilderen met Waterverf',
-        'Kaarten Maken'
+        'Kaarten Maken',
+        'Vilten met Alpacawol'
         // 'Kerstkransen en Kerststukjes Maken'  (tijdelijk verborgen; weer aanzetten: haal // weg en zet een komma achter de regel erboven)
     ],
 
