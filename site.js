@@ -81,6 +81,7 @@ window.AARDBLIJ = {
         'Schilderen in de Appelboomgaard',
         'Schilderen in het Voedselbos',
         'Mixed Media met Natuurmaterialen',
+        'Terrarium Maken',
         'Bosbaden',
         'Mindful Teamsessie',
         'Sieraden Maken',
