@@ -384,6 +384,7 @@ td.num { font-variant-numeric: tabular-nums; }
             <li><a href="#toon">Toon en woorden</a></li>
             <li><a href="#ruimte">Ruimte en schermen</a></li>
             <li><a href="#beeld">Beeld</a></li>
+            <li><a href="#werkwijze">Werkwijze</a></li>
         </ul>
     </div>
 </nav>
@@ -746,12 +747,72 @@ td.num { font-variant-numeric: tabular-nums; }
         </ul>
     </section>
 
+    <section class="hoofdstuk" id="werkwijze">
+        <header>
+            <span class="label">Werkwijze</span>
+            <h2>Een nieuwe workshoppagina maken</h2>
+            <p class="lead">Zo komt een nieuwe workshop op de site, of u het nu zelf doet of laat doen. Volg deze stappen, dan ziet elke pagina er hetzelfde uit en wordt er niets vergeten.</p>
+        </header>
+
+        <h3>1. Eerst de feiten verzamelen</h3>
+        <p class="notitie">Verzin nooit zelf feiten over een workshop. Ontbreekt er iets, vraag het dan eerst na.</p>
+        <ul class="regels">
+            <li><strong>Duur:</strong> hoe lang duurt de workshop?</li>
+            <li><strong>Locatie:</strong> bij u op locatie, in ons eigen atelier, in ons voedselbos in Geldermalsen, bij een partner-voedselbos of ergens anders?</li>
+            <li><strong>Inhoud:</strong> wat doen of maken de deelnemers, en wat nemen ze mee naar huis?</li>
+            <li><strong>Inbegrepen:</strong> begeleiding, materialen, een hapje en een drankje, een rondleiding, een certificaat?</li>
+            <li><strong>Voor wie:</strong> welke gelegenheden passen erbij, en welke juist niet?</li>
+            <li><strong>Prijs:</strong> geldt de gewone prijslijst, of is het een offerte op maat?</li>
+            <li><strong>Foto's:</strong> zijn er eigen foto's, en mogen de mensen erop online?</li>
+        </ul>
+
+        <h3>2. Vaste afspraken in de tekst</h3>
+        <ul class="regels">
+            <li>Gebruik een bestaande workshoppagina als opzet: kop met korte inleiding, <em>Over deze Workshop</em>, <em>Zo Verloopt de Workshop</em>, vier kenmerkkaarten, <em>Voor Iedereen Geschikt</em>, <em>Praktische Informatie</em> en een blok met de knop <em>Reserveer Nu</em>.</li>
+            <li>Een hapje en een drankje bieden wij alleen aan op onze eigen plekken (atelier, voedselbos, boomgaard), niet bij de klant op locatie. Schrijf het er dan ook zo bij.</li>
+            <li>Noem bij de natuurworkshops (voedselbos, boomgaard, mixed media, terrarium) geen vrijgezellenfeest; een kinderfeest past wel.</li>
+            <li>Geen gezondheidsclaims, zoals <em>verlaagt uw bloeddruk</em>. Schrijf liever <em>veel mensen merken dat ze rustiger worden</em>.</li>
+            <li>De omschrijving voor Google (<code>description</code>) is maximaal 155 tekens, zodat hij niet wordt afgekapt.</li>
+        </ul>
+
+        <h3>3. Checklist: deze plekken aanpassen</h3>
+        <p class="notitie">Een nieuwe workshop staat op zes plekken. Vergeet er geen.</p>
+        <ul class="regels">
+            <li><strong>De pagina zelf:</strong> <code>naam-workshop.html</code>, met korte kleine letters en streepjes, zoals <code>terrarium-maken.html</code>.</li>
+            <li><strong>Workshoppagina:</strong> een kaart in <code>workshops.html</code> met de knop <em>Meer informatie</em>.</li>
+            <li><strong>Formulieren:</strong> de naam in de lijst <code>workshops</code> in <code>site.js</code>. Dan staat hij vanzelf in de Reserveer-pop-up én in het offerteformulier.</li>
+            <li><strong>Prijzen:</strong> een regel in de lijst op <code>prijzen.html</code>, als de gewone prijslijst geldt.</li>
+            <li><strong>Google:</strong> het adres in <code>sitemap.xml</code>.</li>
+            <li><strong>Versienummer:</strong> is <code>site.js</code>, <code>reserveer.js</code> of <code>stijl.css</code> veranderd, verhoog dan het nummer achter <code>?v=</code> op alle pagina's. Anders zien bezoekers nog de oude versie.</li>
+        </ul>
+        <ul class="regels">
+            <li>Links tussen pagina's schrijft u zonder <code>.html</code>: <code>href="bosbaden"</code>, niet <code>href="bosbaden.html"</code>.</li>
+            <li>Een workshop tijdelijk verbergen (zoals de kerstkransen): zet de kaart, de regel in <code>site.js</code> en de regel op de prijzenpagina tussen commentaartekens. De pagina zelf mag blijven staan.</li>
+        </ul>
+
+        <h3>4. Foto's verwerken</h3>
+        <ul class="regels">
+            <li>Gebruik eigen foto's, of foto's waarvan u zeker weet dat u ze mag gebruiken. Geen afbeeldingen met het watermerk van een ander.</li>
+            <li>Haal de verborgen gegevens uit foto's van een telefoon, zoals de GPS-locatie en het tijdstip, voordat ze online gaan.</li>
+            <li>Verklein foto's tot de maten uit het hoofdstuk <a href="#beeld">Beeld</a>, liefst onder de 300 KB.</li>
+            <li>Kies voor het vlak bovenaan een pagina het liefst een foto met mensen erop.</li>
+            <li>Gebruik niet dezelfde foto op twee workshopkaarten.</li>
+        </ul>
+
+        <h3>5. Controleren en publiceren</h3>
+        <ul class="regels">
+            <li>Bekijk de pagina op een telefoon en op een computer: de pagina mag niet opzij scrollen, alle foto's moeten laden en alle links moeten werken.</li>
+            <li>Klik op <em>Reserveer Nu</em>: de nieuwe workshop moet al gekozen zijn in het formulier.</li>
+            <li>Wijzigingen gaan direct naar de branch <code>main</code>; binnen een paar minuten staan ze op aardblijworkshops.nl.</li>
+        </ul>
+    </section>
+
 </main>
 
 <footer class="voet">
     <div class="wrap">
         <span><strong>Aardblij Workshops</strong> · Huisstijl</span>
-        <span>Bijgewerkt november 2026</span>
+        <span>Bijgewerkt december 2026</span>
     </div>
 </footer>
 
