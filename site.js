@@ -82,6 +82,7 @@ window.AARDBLIJ = {
         'Schilderen in het Voedselbos',
         'Mixed Media met Natuurmaterialen',
         'Bosbaden',
+        'Mindful Teamsessie',
         'Sieraden Maken',
         'Mozaïeken',
         'Bedazzelen',
