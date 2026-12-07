@@ -425,6 +425,59 @@
                 transition: none;
             }
         }
+
+        /* Workshops: schuifbare rij. Computer: pijltjes. Telefoon: met de vinger schuiven. */
+        .schuif-wrap { position: relative; }
+        .workshops-grid.schuifbaar {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 6px 2px 14px;
+        }
+        .workshops-grid.schuifbaar::-webkit-scrollbar { display: none; }
+        .schuifbaar > .workshop-card {
+            flex: 0 0 calc((100% - 4rem) / 3);
+            scroll-snap-align: start;
+        }
+        .schuifbaar:focus-visible { outline: 3px solid #2d5016; outline-offset: 4px; }
+        .schuif-pijl {
+            position: absolute;
+            top: 116px;
+            z-index: 2;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: #2d5016;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.2s, background 0.2s;
+        }
+        .schuif-pijl:hover { background: #3d6b1f; }
+        .schuif-pijl:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
+        .schuif-pijl:disabled { opacity: 0; pointer-events: none; }
+        .schuif-pijl.vorige { left: -24px; }
+        .schuif-pijl.volgende { right: -24px; }
+        .schuif-pijl.volgende svg { transform: scaleX(-1); }
+        @media (max-width: 1024px) {
+            .workshops-grid.schuifbaar { gap: 1.5rem; }
+            .schuifbaar > .workshop-card { flex-basis: calc((100% - 1.5rem) / 2); }
+        }
+        @media (max-width: 768px) {
+            .workshops-grid.schuifbaar { gap: 16px; scroll-padding-left: 2px; }
+            .schuifbaar > .workshop-card { flex-basis: 82%; }
+            .schuif-pijl { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .workshops-grid.schuifbaar { scroll-behavior: auto; }
+        }
     </style>
     <!-- Gegevens voor Google (niet zichtbaar op de pagina) -->
     <script type="application/ld+json">
@@ -521,33 +574,181 @@
             <p>Ontdek Aardblij door heel Nederland! Wilt u een bedrijfsafdeling eens iets heel anders laten ervaren, wilt u een creatieve verjaardag, of zoekt u een ontspannende bezigheid als onderdeel van een vriendenweekend? Dan is een van onze populaire workshops misschien wel iets voor u!</p>
             <p>Onze workshops worden hoog gewaardeerd door de deelnemers. Wij geven workshops in diverse stijlen: schilderen, kaarsen maken, mozaïeken en nog veel meer! Wij verzorgen onze workshops zowel bij u op locatie als in ons eigen atelier in de Betuwe.</p>
         </div>
-        <div class="workshops-grid">
-            <div class="workshop-card">
+        <div class="schuif-wrap">
+            <button type="button" class="schuif-pijl vorige" aria-label="Vorige workshops" disabled><svg viewBox="0 0 8 8" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h1v1H5zM4 2h1v1H4zM3 3h1v1H3zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4zM5 7h1v1H5z" fill="currentColor"/></svg></button>
+            <div class="workshops-grid schuifbaar" tabindex="0" role="region" aria-label="Onze workshops, schuif opzij voor meer">
+                <div class="workshop-card">
                 <div class="workshop-image"><img src="images/cocktail-kaarsen-kaart.jpg" alt="Drie zelfgemaakte cocktailkaarsen in coupeglazen: roze met limoen, oranje met sinaasappel en een espresso martini met koffiebonen" width="800" height="600" loading="lazy" style="object-position: 50% 35%;"></div>
                 <div class="workshop-content">
                     <h3 class="workshop-title">Cocktail Kaarsen Maken</h3>
-                    <p class="workshop-description">Maak uw eigen geurende cocktailgeïnspireerde kaarsen. Leer alles over wax, geuren en kleurtoevoeging van onze experts. Perfecte handgemaakte geschenken!</p>
+                    <p class="workshop-description">Giet uw favoriete cocktail in een prachtige geurkaars. U gaat naar huis met een kaars die eruitziet als een echt drankje.</p>
                     <a href="cocktail-kaarsen" class="workshop-link">Meer informatie</a>
                 </div>
             </div>
 
-            <div class="workshop-card">
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/epoxy-gieten-kaart.jpg" alt="Ovale schaaltjes van epoxy in paars, wit, roze en zwart, met bladgoud en gedroogde bloemetjes" width="800" height="600" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Epoxy Gieten</h3>
+                    <p class="workshop-description">Giet uw eigen onderzetters, kaarsenhouders of een borrelplank van epoxy, met glitter, bloemen en kleur. Ook mallen op maat!</p>
+                    <a href="epoxy-gieten" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
                 <div class="workshop-image"><img src="images/alpacas-schilderen-kaart.jpg" alt="Deelnemers schilderen in de wei, met alpaca's vlak bij het hek" width="800" height="533" loading="lazy"></div>
                 <div class="workshop-content">
                     <h3 class="workshop-title">Schilderen tussen Alpacas</h3>
-                    <p class="workshop-description">Schilder in een unieke setting omringd door vriendelijke alpaca's. Een rustige en inspirerende ervaring waar dieren en kunst samenkomen.</p>
+                    <p class="workshop-description">Schilder schattige alpaca's terwijl u deze vriendelijke dieren ontmoet. Een unieke en gezellige workshop!</p>
                     <a href="alpacas-schilderen" class="workshop-link">Meer informatie</a>
                 </div>
             </div>
 
-            <div class="workshop-card">
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/mozaieken-kaart.jpg" alt="Drie houten borrelplanken met een mozaïek van blauwe, groene en gele steentjes" width="800" height="600" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Mozaïeken</h3>
+                    <p class="workshop-description">Maak een prachtig mozaïek, bijvoorbeeld op een borrelplank. Verfijnd handwerk met kleur en patroon!</p>
+                    <a href="mozaieken" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/verf-therapie-kaart.jpg" alt="Deelnemers in verfpakken schilderen op een groot blauw zeil aan het water, met verf en kwasten om zich heen" width="800" height="600" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Verf Therapie</h3>
+                    <p class="workshop-description">Gooi de verf op het doek en voel de vrijheid! Een expressieve workshop vol creativiteit en plezier, waarbij u de stress van u af laat glijden.</p>
+                    <a href="verf-therapie" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/schilderen-voedselbos-kaart.jpg" alt="Een zandpad door het voedselbos, met jonge fruitbomen en bloeiende klaver aan weerszijden" width="800" height="600" loading="lazy" style="object-position: 50% 70%;"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Schilderen in het Voedselbos</h3>
+                    <p class="workshop-description">Schilder ons voedselbos in Geldermalsen met biologisch afbreekbare verf. Met een hapje, een drankje en een rondleiding door het bos.</p>
+                    <a href="schilderen-voedselbos" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/mixed-media-kaart.jpg" alt="Deelnemers aan het werk aan een tafel met kratten vol touw en ijzerdraad, in een ruimte met een muurschildering van het bos" width="800" height="600" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Mixed Media met Natuurmaterialen</h3>
+                    <p class="workshop-description">Maak een 3D-schilderij met verf, gerecyclede materialen en mos, schors, takjes en zaden. In ons voedselbos in Geldermalsen, bij een partner-voedselbos of op uw eigen locatie.</p>
+                    <a href="mixed-media" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/plant.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Terrarium Maken</h3>
+                    <p class="workshop-description">Maak uw eigen mini-ecosysteem in een glazen pot, open of gesloten. In ons voedselbos in Geldermalsen, met een hapje en een drankje.</p>
+                    <a href="terrarium-maken" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/yoga.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Mindful Teamsessie</h3>
+                    <p class="workshop-description">Een pauze van 30 minuten tijdens uw vergadering: ademhaling, ontspannende beweging en een korte meditatie. Bij u op locatie of in ons voedselbos.</p>
+                    <a href="mindful-teamsessie" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
                 <div class="workshop-image"><img src="images/sieraden-edelsteen.jpg" alt="Drie kettingen van groene, roze en grijze edelsteenkralen met gouden tussenstukjes" width="736" height="1014" loading="lazy" style="object-position: 50% 55%;"></div>
                 <div class="workshop-content">
                     <h3 class="workshop-title">Sieraden Maken</h3>
-                    <p class="workshop-description">Ontwerp en maak uw eigen unieke armbanden en kettingen met prachtige kralen. Onze ervaren makers leren u de mooiste kraaltechnieken.</p>
+                    <p class="workshop-description">Ontwerp en maak uw eigen unieke armbanden en kettingen met prachtige kralen. Laat uw creativiteit spreken!</p>
                     <a href="sieraden-maken" class="workshop-link">Meer informatie</a>
                 </div>
             </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/bedazzelen-kaart.jpg" alt="Vijf aanstekers volledig beplakt met glinsterende steentjes, kraaltjes en bedeltjes" width="800" height="600" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Bedazzelen</h3>
+                    <p class="workshop-description">Laat het glinsteren! Versier een aansteker, mok, onderzetter, pot of uw eigen voorwerp met sprankelende steentjes. Alle materialen zijn inbegrepen.</p>
+                    <a href="bedazzelen" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/sterretjes.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Dansworkshop</h3>
+                    <p class="workshop-description">Burlesque, afrodance workout, twerk of disco: leer een swingende choreografie, bij u op locatie. Inclusief certificaat en feestelijke accessoires.</p>
+                    <a href="dansworkshop" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/fotoshoot-kaart.jpg" alt="Een opvallende glazen toren tussen bakstenen gebouwen, gefotografeerd vanaf de straat" width="800" height="600" loading="lazy" style="object-position: 35% 10%;"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Fotoshoot met Telefoon</h3>
+                    <p class="workshop-description">Leer prachtige foto's maken met uw telefoon. Tips, trucs en compositietechnieken voor betere plaatjes!</p>
+                    <a href="fotoshoot" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/appelboomgaard-kaart.jpg" alt="Een hand houdt rode appeltjes vast die nog aan een tak met groene blaadjes hangen" width="594" height="446" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Schilderen in de Appelboomgaard</h3>
+                    <p class="workshop-description">Schilder tussen de fruitbomen in een appelboomgaard in de Betuwe of in ons voedselbos, met een hapje, een drankje en een rondleiding. Ook mogelijk bij u op locatie.</p>
+                    <a href="schilderen-appelboomgaard" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/lamp.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">AI-workshop</h3>
+                    <p class="workshop-description">Ontdek AI samen met uw team of vrienden: leer slim prompten, ontdek AI-safety of maak samen AI-kunst of een AI-lied. Bij u op locatie.</p>
+                    <a href="ai-workshop" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/kwast.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Schilderen met Waterverf</h3>
+                    <p class="workshop-description">Een rustige workshop waarin niets perfect hoeft te zijn. Laat de kleuren in elkaar overlopen en neem uw eigen schilderij mee naar huis.</p>
+                    <a href="schilderen-waterverf" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/schaar.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Kaarten Maken</h3>
+                    <p class="workshop-description">Maak zelf kerst-, verjaardags- of bedankkaarten met een persoonlijk tintje, en neem ze met enveloppen mee naar huis.</p>
+                    <a href="kaarten-maken" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image" aria-hidden="true"><img class="pixel-icoon" src="images/iconen/alpaca.svg" alt="" width="12" height="12"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Vilten met Alpacawol</h3>
+                    <p class="workshop-description">Leer vilten met restwol van de alpaca's en maak uw eigen figuurtje. Op de Alpaca Farm in de Betuwe of bij u op locatie.</p>
+                    <a href="vilten-alpacawol" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+
+                <div class="workshop-card">
+                <div class="workshop-image"><img src="images/bosbaden-kaart.jpg" alt="Hoge bomen met fris groen blad in de zon, met een grasveld en een landhuis op de achtergrond" width="800" height="600" loading="lazy"></div>
+                <div class="workshop-content">
+                    <h3 class="workshop-title">Bosbaden</h3>
+                    <p class="workshop-description">Shinrin-yoku: ervaar het bos met al uw zintuigen en kom helemaal tot rust. In ons voedselbos, bij een partner-voedselbos of in een bos bij u.</p>
+                    <a href="bosbaden" class="workshop-link">Meer informatie</a>
+                </div>
+            </div>
+            </div>
+            <button type="button" class="schuif-pijl volgende" aria-label="Volgende workshops"><svg viewBox="0 0 8 8" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h1v1H5zM4 2h1v1H4zM3 3h1v1H3zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4zM5 7h1v1H5z" fill="currentColor"/></svg></button>
         </div>
         <div class="workshops-footer">
             <a href="workshops" class="cta-button">Ontdek Meer Workshops</a>
@@ -676,6 +877,27 @@
             start();
         })();
     </script>
+    <script>
+        // Schuifbare rij met workshops: de pijltjes schuiven een "scherm" kaarten op,
+        // en verdwijnen aan het begin of einde van de rij.
+        (function () {
+            const rij = document.querySelector('.schuifbaar');
+            if (!rij) return;
+            const vorige = document.querySelector('.schuif-pijl.vorige');
+            const volgende = document.querySelector('.schuif-pijl.volgende');
+            function stap() { return rij.clientWidth; }
+            function bijwerken() {
+                vorige.disabled = rij.scrollLeft <= 4;
+                volgende.disabled = rij.scrollLeft + rij.clientWidth >= rij.scrollWidth - 4;
+            }
+            vorige.addEventListener('click', function () { rij.scrollBy({ left: -stap() }); });
+            volgende.addEventListener('click', function () { rij.scrollBy({ left: stap() }); });
+            rij.addEventListener('scroll', bijwerken, { passive: true });
+            window.addEventListener('resize', bijwerken);
+            bijwerken();
+        })();
+    </script>
+
     <script src="https://forminit.com/sdk/v1/forminit.js"></script>
     <script src="site.js?v=20261207-6"></script>
     <script src="reserveer.js?v=20261207-6"></script>
