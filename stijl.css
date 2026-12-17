@@ -1101,3 +1101,77 @@ section { padding: 80px 60px; }
     .workshoppagina .cta-section { padding: 30px 15px; }
     .workshoppagina .cta-section h2 { font-size: 1.5rem; }
 }
+
+/* =========================================================
+   Reviews op een workshoppagina (reviews.js)
+   ========================================================= */
+.reviews { margin-top: 40px; }
+
+.review-lijst {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.review {
+    margin: 0;
+    padding: 20px;
+    background: #fffaf0;
+    border: 1px solid #e9dcc3;
+    border-radius: 8px;
+}
+
+.review blockquote { margin: 0; font-style: italic; line-height: 1.7; }
+.review blockquote p { margin: 0; }
+.review figcaption { margin-top: 12px; font-weight: 600; color: #2d5016; }
+
+/* Zolang er nog geen reviews zijn */
+.review-leeg { display: none; color: #555555; }
+.review-lijst:empty { display: none; }
+.review-lijst:empty + .review-leeg { display: block; margin-top: 12px; }
+
+.review-formulier, .review-bedankt {
+    margin-top: 28px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.review-formulier h3 { margin-top: 0; }
+.review-formulier .veld { margin-top: 16px; }
+.review-formulier label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+.review-formulier input[type="text"],
+.review-formulier textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid #949494;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #000000;
+}
+
+.review-formulier textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+
+.review-formulier input:focus,
+.review-formulier textarea:focus {
+    outline: none;
+    border-color: #2d5016;
+    box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.2);
+}
+
+.review-formulier [aria-invalid="true"] { border-color: #9b2c1f; }
+.review-formulier .fout, .review-verzendfout { font-size: 14px; color: #9b2c1f; margin-top: 6px; }
+.review-formulier .hulp { font-size: 13px; color: #555555; margin-top: 12px; }
+.review-formulier button { margin-top: 16px; }
+
+.review-bedankt { border-color: #2d5016; outline: none; }
+.review-bedankt strong { color: #2d5016; }
+
+.review-formulier .vangnet { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
