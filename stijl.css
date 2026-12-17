@@ -1175,3 +1175,36 @@ section { padding: 80px 60px; }
 .review-bedankt strong { color: #2d5016; }
 
 .review-formulier .vangnet { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Sterren bij reviews (reviews.js) */
+.sterren { display: inline-flex; gap: 3px; vertical-align: middle; }
+.sterren img { width: 18px; height: 18px; image-rendering: pixelated; }
+.sterren img.leeg { filter: grayscale(1); opacity: 0.3; }
+.review .sterren { display: flex; margin-bottom: 10px; }
+.halve-ster { position: relative; display: inline-block; line-height: 0; }
+.halve-ster img.helft { position: absolute; left: 0; top: 0; clip-path: inset(0 50% 0 0); }
+.review-gemiddelde .halve-ster img { width: 22px; height: 22px; }
+
+.review-gemiddelde { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 600; color: #2d5016; }
+.review-gemiddelde[hidden] { display: none; }
+.review-gemiddelde .sterren img { width: 22px; height: 22px; }
+
+.sterren-kiezer { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.sterren-kiezer legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.sterren-invoer { display: inline-flex; gap: 2px; border-radius: 6px; }
+.sterren-kiezer[aria-invalid="true"] .sterren-invoer { outline: 1px solid #9b2c1f; outline-offset: 2px; }
+.sterren-invoer input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.review-formulier .sterren-invoer label { display: block; margin: 0; padding: 4px; border-radius: 4px; cursor: pointer; }
+.sterren-invoer label img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated;
+    filter: grayscale(1);
+    opacity: 0.3;
+    transition: transform 0.1s;
+}
+.sterren-invoer label.aan img { filter: none; opacity: 1; }
+.sterren-invoer label:hover img { transform: scale(1.12); }
+.sterren-invoer input:focus-visible + label { outline: 3px solid rgba(45, 80, 22, 0.4); }
+@media (prefers-reduced-motion: reduce) { .sterren-invoer label img { transition: none; } }

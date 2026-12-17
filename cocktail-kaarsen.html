@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Maak uw eigen cocktailkaars die eruitziet als een echt drankje, samen met CandleDelish. Bij u op locatie of in ons atelier in de Betuwe.">
     <title>Cocktail Kaarsen Maken · Aardblij Workshops</title>
-    <link rel="stylesheet" href="stijl.css?v=20261217-1">
+    <link rel="stylesheet" href="stijl.css?v=20261217-3">
     <link rel="canonical" href="https://aardblijworkshops.nl/cocktail-kaarsen">
     <meta name="theme-color" content="#2d5016">
 
@@ -198,11 +198,19 @@
             <p>U hoeft alleen uw creativiteit mee te brengen! De workshop kan voor groepen worden georganiseerd en wij geven hem zowel op locatie als in ons eigen atelier in de Betuwe. Voor meer informatie over data, prijzen en het reserveren van uw plaats, neem contact met ons op. Wij beantwoorden graag al uw vragen!</p>
         </div>
 
+        <!-- Reserveren -->
+        <div class="cta-section">
+            <h2>Klaar om uw cocktail te gieten?</h2>
+            <p>Reserveer nu uw plek en kom uw eigen cocktailkaars maken. Wij helpen u graag met alle informatie over beschikbare data en prijzen.</p>
+            <button type="button" class="cta-button" data-aanvraag data-workshop="Cocktail Kaarsen Maken">Reserveer Nu</button>
+        </div>
+
         <!-- Reviews: nieuwe reviews komen via Forminit binnen. Plaats een goedgekeurde review als
-             <li class="review"><figure><blockquote><p>Tekst</p></blockquote><figcaption>Naam</figcaption></figure></li>
-             in de lijst hieronder. -->
+             <li class="review" data-sterren="5"><figure><blockquote><p>Tekst</p></blockquote><figcaption>Naam</figcaption></figure></li>
+             in de lijst hieronder (data-sterren = 1 tot 5; weglaten als er geen sterren zijn gegeven). -->
         <section class="reviews" id="reviews" data-reviews="Cocktail Kaarsen Maken" aria-labelledby="reviews-titel">
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
+            <p class="review-gemiddelde" hidden></p>
             <ul class="review-lijst">
                 <li class="review"><figure><blockquote><p>Deze workshop is super leuk!</p></blockquote><figcaption>Sasha</figcaption></figure></li>
             </ul>
@@ -210,6 +218,17 @@
 
             <form class="review-formulier" novalidate>
                 <h3>Schrijf een review</h3>
+                <fieldset class="sterren-kiezer" aria-describedby="r-sterren-fout">
+                    <legend>Uw beoordeling</legend>
+                    <div class="sterren-invoer">
+                        <input type="radio" id="r-ster-1" name="sterren" value="1"><label for="r-ster-1"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">1 ster</span></label>
+                        <input type="radio" id="r-ster-2" name="sterren" value="2"><label for="r-ster-2"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">2 sterren</span></label>
+                        <input type="radio" id="r-ster-3" name="sterren" value="3"><label for="r-ster-3"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">3 sterren</span></label>
+                        <input type="radio" id="r-ster-4" name="sterren" value="4"><label for="r-ster-4"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">4 sterren</span></label>
+                        <input type="radio" id="r-ster-5" name="sterren" value="5"><label for="r-ster-5"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">5 sterren</span></label>
+                    </div>
+                    <p class="fout" id="r-sterren-fout" hidden></p>
+                </fieldset>
                 <div class="veld">
                     <label for="r-naam">Uw naam</label>
                     <input type="text" id="r-naam" name="naam" autocomplete="name" maxlength="80" required aria-describedby="r-naam-fout">
@@ -233,13 +252,6 @@
                 <p><strong>Bedankt voor uw review!</strong> Wij plaatsen hem zo snel mogelijk op deze pagina.</p>
             </div>
         </section>
-
-        <!-- Reserveren -->
-        <div class="cta-section">
-            <h2>Klaar om uw cocktail te gieten?</h2>
-            <p>Reserveer nu uw plek en kom uw eigen cocktailkaars maken. Wij helpen u graag met alle informatie over beschikbare data en prijzen.</p>
-            <button type="button" class="cta-button" data-aanvraag data-workshop="Cocktail Kaarsen Maken">Reserveer Nu</button>
-        </div>
     </main>
 
     <!-- Voettekst -->
@@ -255,8 +267,8 @@
 
     <script src="https://forminit.com/sdk/v1/forminit.js"></script>
 
-    <script src="site.js?v=20261217-1"></script>
-    <script src="reserveer.js?v=20261217-1"></script>
-    <script src="reviews.js?v=20261217-1"></script>
+    <script src="site.js?v=20261217-3"></script>
+    <script src="reserveer.js?v=20261217-3"></script>
+    <script src="reviews.js?v=20261217-3"></script>
 </body>
 </html>
