@@ -4,7 +4,7 @@
    formulieren, zie site.js) en verschijnt pas op de pagina als wij hem
    zelf in de HTML zetten. Zo komt er geen spam of iets ongepasts online.
 
-   Per review (<li class="review">):
+   Per review (<li class="review">): naam (h3.review-naam), datum, tekst.
      data-beleving, data-begeleiding, data-prijs = 1 t/m 5 sterren
      (oudere reviews met alleen data-sterren tonen één rij "Beoordeling")
      <time datetime="JJJJ-MM-DD"> wordt "vandaag", "1 dag geleden", "2 weken geleden" …
@@ -82,7 +82,9 @@
                 score.append(naam, sterrenRij(n));
                 blok.append(score);
             });
-            review.prepend(blok);
+            const datum = review.querySelector('.review-datum');
+            if (datum) datum.after(blok);
+            else review.prepend(blok);
             gemiddelden.push(rijen.reduce((som, [, n]) => som + n, 0) / rijen.length);
         }
 
@@ -115,7 +117,6 @@
     /* ---------- Het formulier ---------- */
     const workshop = sectie.dataset.reviews;
     const formulier = sectie.querySelector('.review-formulier');
-    const titelVeld = formulier.querySelector('[name="titel"]');
     const naamVeld = formulier.querySelector('[name="naam"]');
     const tekstVeld = formulier.querySelector('[name="review"]');
     const vangnet = formulier.querySelector('[name="_gotcha"]');
@@ -182,7 +183,6 @@
         const fd = new FormData();
         fd.append('fi-sender-fullName', naamVeld.value.trim().replace(/[\u2018\u2019]/g, "'"));
         kiezers.forEach(k => fd.append('fi-number-' + k.naam, String(k.gekozen())));
-        if (titelVeld.value.trim()) fd.append('fi-text-titel', titelVeld.value.trim());
         fd.append('fi-text-review', tekstVeld.value.trim());
         fd.append('fi-text-workshop_review', workshop);
         fd.append('fi-text-via', 'Review');

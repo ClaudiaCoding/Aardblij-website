@@ -1128,7 +1128,7 @@ section { padding: 80px 60px; }
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
     gap: 12px 24px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 .review-score-label {
     display: block;
@@ -1147,11 +1147,10 @@ section { padding: 80px 60px; }
     .review-score .sterren img { width: 14px; height: 14px; }
 }
 
-.review-titel { margin: 0 0 4px; font-size: 1.5rem; font-weight: 500; color: #1a1a1a; }
-.review-datum { margin: 0 0 14px; font-size: 14px; color: #666666; }
+.review-naam { margin: 0 0 2px; font-size: 1.5rem; font-weight: 500; color: #1a1a1a; }
+.review-datum { margin: 0 0 16px; font-size: 14px; color: #666666; }
 .review blockquote { margin: 0; line-height: 1.8; }
 .review blockquote p { margin: 0; }
-.review-door { margin: 16px 0 0; font-size: 14px; color: #666666; }
 
 /* Zolang er nog geen reviews zijn */
 .review-leeg { display: none; color: #555555; }
