@@ -3,23 +3,29 @@
    Een review wordt via Forminit naar ons gestuurd (zelfde Form ID als de
    formulieren, zie site.js) en verschijnt pas op de pagina als wij hem
    zelf in de HTML zetten. Zo komt er geen spam of iets ongepasts online.
-   Sterren: zet data-sterren="1" t/m "5" op de <li class="review">.
-   Dit script tekent de sterren en het gemiddelde.
+
+   Per review (<li class="review">):
+     data-beleving, data-begeleiding, data-prijs = 1 t/m 5 sterren
+     (oudere reviews met alleen data-sterren tonen één rij "Beoordeling")
+     <time datetime="JJJJ-MM-DD"> wordt "vandaag", "1 dag geleden", "2 weken geleden" …
+   Dit script tekent de sterren, de datum en het gemiddelde.
    ========================================================= */
 (function () {
     const sectie = document.querySelector('[data-reviews]');
     if (!sectie) return;
 
     const STER = 'images/iconen/ster.svg';
+    const SCORES = [['beleving', 'Beleving'], ['begeleiding', 'Begeleiding'], ['prijs', 'Prijs/kwaliteit']];
     const komma = getal => String(getal).replace('.', ',');
+    const geldig = n => Number.isInteger(n) && n >= 1 && n <= 5;
 
-    /* Een rij van 5 pixelsterren, waarvan `aantal` gevuld */
+    /* Een rij van 5 pixelsterren, op halve sterren afgerond */
     function sterrenRij(aantal) {
         const rij = document.createElement('span');
         rij.className = 'sterren';
         rij.setAttribute('role', 'img');
         rij.setAttribute('aria-label', komma(aantal) + ' van de 5 sterren');
-        const afgerond = Math.round(aantal * 2) / 2; // op halve sterren
+        const afgerond = Math.round(aantal * 2) / 2;
         const maakSter = klasse => {
             const img = document.createElement('img');
             img.src = STER;
@@ -41,21 +47,67 @@
         return rij;
     }
 
-    /* ---------- Sterren bij de geplaatste reviews + gemiddelde ---------- */
-    const scores = [];
-    sectie.querySelectorAll('.review[data-sterren]').forEach(review => {
-        const n = Number(review.dataset.sterren);
-        if (!Number.isInteger(n) || n < 1 || n > 5) return;
-        scores.push(n);
-        review.querySelector('figure').prepend(sterrenRij(n));
+    /* "vandaag", "1 dag geleden", "3 weken geleden", "2 maanden geleden" … */
+    function geleden(datum) {
+        const nu = new Date();
+        const dagen = Math.round((Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) -
+            Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate())) / 86400000);
+        if (dagen < 0) return null;
+        if (dagen === 0) return 'vandaag';
+        if (dagen < 7) return dagen === 1 ? '1 dag geleden' : dagen + ' dagen geleden';
+        if (dagen < 31) { const w = Math.floor(dagen / 7); return w === 1 ? '1 week geleden' : w + ' weken geleden'; }
+        if (dagen < 365) { const m = Math.floor(dagen / 30); return m === 1 ? '1 maand geleden' : m + ' maanden geleden'; }
+        const j = Math.floor(dagen / 365);
+        return j + ' jaar geleden';
+    }
+
+    /* ---------- Geplaatste reviews: sterren, datum en gemiddelde ---------- */
+    const gemiddelden = [];
+    sectie.querySelectorAll('.review').forEach(review => {
+        let rijen = SCORES
+            .map(([sleutel, label]) => [label, Number(review.dataset[sleutel])])
+            .filter(([, n]) => geldig(n));
+        if (!rijen.length && geldig(Number(review.dataset.sterren))) {
+            rijen = [['Beoordeling', Number(review.dataset.sterren)]];
+        }
+        if (rijen.length) {
+            const blok = document.createElement('div');
+            blok.className = 'review-scores';
+            rijen.forEach(([label, n]) => {
+                const score = document.createElement('div');
+                score.className = 'review-score';
+                const naam = document.createElement('span');
+                naam.className = 'review-score-label';
+                naam.textContent = label;
+                score.append(naam, sterrenRij(n));
+                blok.append(score);
+            });
+            review.prepend(blok);
+            gemiddelden.push(rijen.reduce((som, [, n]) => som + n, 0) / rijen.length);
+        }
+
+        const tijd = review.querySelector('time[datetime]');
+        if (tijd) {
+            const [j, m, d] = tijd.getAttribute('datetime').split('-').map(Number);
+            const tekst = j && m && d ? geleden(new Date(j, m - 1, d)) : null;
+            if (tekst) {
+                tijd.title = tijd.textContent;
+                tijd.textContent = tekst;
+            }
+        }
     });
 
+    // Nieuwste review bovenaan
+    const lijst = sectie.querySelector('.review-lijst');
+    const datumVan = li => li.querySelector('time[datetime]')?.getAttribute('datetime') || '';
+    [...lijst.children].sort((a, b) => datumVan(b).localeCompare(datumVan(a))).forEach(li => lijst.append(li));
+
     const gemiddeldeVak = sectie.querySelector('.review-gemiddelde');
-    if (gemiddeldeVak && scores.length) {
-        const gemiddelde = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length * 10) / 10;
+    if (gemiddeldeVak && gemiddelden.length) {
+        const gemiddelde = Math.round(gemiddelden.reduce((a, b) => a + b, 0) / gemiddelden.length * 10) / 10;
         const tekst = document.createElement('span');
-        tekst.textContent = komma(gemiddelde.toFixed(1)) + ' van 5 · ' + scores.length +
-            (scores.length === 1 ? ' beoordeling' : ' beoordelingen');
+        tekst.textContent = komma(gemiddelde.toFixed(1)) + ' van 5 · ' + gemiddelden.length +
+            (gemiddelden.length === 1 ? ' beoordeling' : ' beoordelingen');
         gemiddeldeVak.append(sterrenRij(gemiddelde), tekst);
         gemiddeldeVak.hidden = false;
     }
@@ -63,6 +115,7 @@
     /* ---------- Het formulier ---------- */
     const workshop = sectie.dataset.reviews;
     const formulier = sectie.querySelector('.review-formulier');
+    const titelVeld = formulier.querySelector('[name="titel"]');
     const naamVeld = formulier.querySelector('[name="naam"]');
     const tekstVeld = formulier.querySelector('[name="review"]');
     const vangnet = formulier.querySelector('[name="_gotcha"]');
@@ -72,23 +125,6 @@
     const knopTekst = knop.textContent;
     let bezig = false;
 
-    // Sterrenkiezer: bij aanwijzen en kiezen kleuren de sterren tot en met die ster
-    const kiezer = formulier.querySelector('.sterren-kiezer');
-    const keuzes = [...kiezer.querySelectorAll('input[name="sterren"]')];
-    const labels = keuzes.map(input => kiezer.querySelector('label[for="' + input.id + '"]'));
-    const sterFout = document.getElementById(kiezer.getAttribute('aria-describedby'));
-
-    const gekozen = () => Number(keuzes.find(input => input.checked)?.value || 0);
-    const kleur = n => labels.forEach((label, i) => label.classList.toggle('aan', i < n));
-
-    keuzes.forEach(input => input.addEventListener('change', () => {
-        kleur(gekozen());
-        sterFout.hidden = true;
-        kiezer.removeAttribute('aria-invalid');
-    }));
-    labels.forEach((label, i) => label.addEventListener('mouseenter', () => kleur(i + 1)));
-    kiezer.querySelector('.sterren-invoer').addEventListener('mouseleave', () => kleur(gekozen()));
-
     function meld(veld, tekst) {
         const melding = document.getElementById(veld.getAttribute('aria-describedby'));
         if (tekst) veld.setAttribute('aria-invalid', 'true');
@@ -97,20 +133,36 @@
         melding.hidden = !tekst;
     }
 
+    // Sterrenkiezers: bij aanwijzen en kiezen kleuren de sterren tot en met die ster
+    const kiezers = [...formulier.querySelectorAll('.sterren-kiezer')].map(veld => {
+        const keuzes = [...veld.querySelectorAll('input[type="radio"]')];
+        const labels = keuzes.map(input => veld.querySelector('label[for="' + input.id + '"]'));
+        const gekozen = () => Number(keuzes.find(input => input.checked)?.value || 0);
+        const kleur = n => labels.forEach((label, i) => label.classList.toggle('aan', i < n));
+        keuzes.forEach(input => input.addEventListener('change', () => { kleur(gekozen()); meld(veld, ''); }));
+        labels.forEach((label, i) => label.addEventListener('mouseenter', () => kleur(i + 1)));
+        veld.querySelector('.sterren-invoer').addEventListener('mouseleave', () => kleur(gekozen()));
+        return { veld, keuzes, gekozen, naam: veld.dataset.naam, label: veld.querySelector('legend').textContent };
+    });
+
     // Een melding verdwijnt zodra het veld is ingevuld
     naamVeld.addEventListener('input', () => { if (naamVeld.value.trim()) meld(naamVeld, ''); });
     tekstVeld.addEventListener('input', () => { if (tekstVeld.value.trim().length >= 5) meld(tekstVeld, ''); });
 
     function controleer() {
-        const sterren = gekozen();
+        let eerste = null;
+        kiezers.forEach(k => {
+            const leeg = !k.gekozen();
+            meld(k.veld, leeg ? 'Kies hoeveel sterren u geeft voor ' + k.label.toLowerCase() + '.' : '');
+            if (leeg && !eerste) eerste = k.keuzes[0];
+        });
         const naam = naamVeld.value.trim();
         const tekst = tekstVeld.value.trim();
-        meld(kiezer, sterren ? '' : 'Kies hoeveel sterren u de workshop geeft.');
         meld(naamVeld, naam ? '' : 'Vul uw naam in.');
         meld(tekstVeld, tekst.length >= 5 ? '' : 'Schrijf een paar woorden over uw ervaring.');
-        if (!sterren) { keuzes[0].focus(); return false; }
-        if (!naam) { naamVeld.focus(); return false; }
-        if (tekst.length < 5) { tekstVeld.focus(); return false; }
+        if (!eerste && !naam) eerste = naamVeld;
+        if (!eerste && tekst.length < 5) eerste = tekstVeld;
+        if (eerste) { eerste.focus(); return false; }
         return true;
     }
 
@@ -129,7 +181,8 @@
 
         const fd = new FormData();
         fd.append('fi-sender-fullName', naamVeld.value.trim().replace(/[\u2018\u2019]/g, "'"));
-        fd.append('fi-number-sterren', String(gekozen()));
+        kiezers.forEach(k => fd.append('fi-number-' + k.naam, String(k.gekozen())));
+        if (titelVeld.value.trim()) fd.append('fi-text-titel', titelVeld.value.trim());
         fd.append('fi-text-review', tekstVeld.value.trim());
         fd.append('fi-text-workshop_review', workshop);
         fd.append('fi-text-via', 'Review');

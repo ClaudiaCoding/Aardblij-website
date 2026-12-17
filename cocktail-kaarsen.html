@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Maak uw eigen cocktailkaars die eruitziet als een echt drankje, samen met CandleDelish. Bij u op locatie of in ons atelier in de Betuwe.">
     <title>Cocktail Kaarsen Maken · Aardblij Workshops</title>
-    <link rel="stylesheet" href="stijl.css?v=20261217-3">
+    <link rel="stylesheet" href="stijl.css?v=20261217-5">
     <link rel="canonical" href="https://aardblijworkshops.nl/cocktail-kaarsen">
     <meta name="theme-color" content="#2d5016">
 
@@ -205,30 +205,67 @@
             <button type="button" class="cta-button" data-aanvraag data-workshop="Cocktail Kaarsen Maken">Reserveer Nu</button>
         </div>
 
-        <!-- Reviews: nieuwe reviews komen via Forminit binnen. Plaats een goedgekeurde review als
-             <li class="review" data-sterren="5"><figure><blockquote><p>Tekst</p></blockquote><figcaption>Naam</figcaption></figure></li>
-             in de lijst hieronder (data-sterren = 1 tot 5; weglaten als er geen sterren zijn gegeven). -->
+        <!-- Reviews: nieuwe reviews komen via Forminit binnen. Plaats een goedgekeurde review bovenaan de lijst als:
+             <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
+                 <h3 class="review-titel">Titel (weglaten als er geen titel is)</h3>
+                 <p class="review-datum"><time datetime="2026-12-17">17 december 2026</time></p>
+                 <blockquote><p>Tekst van de review</p></blockquote>
+                 <p class="review-door">Door: Naam</p>
+             </li>
+             De sterren (1 tot 5), "… geleden" en het gemiddelde tekent reviews.js. -->
         <section class="reviews" id="reviews" data-reviews="Cocktail Kaarsen Maken" aria-labelledby="reviews-titel">
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
             <p class="review-gemiddelde" hidden></p>
             <ul class="review-lijst">
-                <li class="review" data-sterren="5"><figure><blockquote><p>Deze workshop is super leuk!</p></blockquote><figcaption>Sasha</figcaption></figure></li>
+                <li class="review" data-sterren="5">
+                    <p class="review-datum"><time datetime="2026-12-17">17 december 2026</time></p>
+                    <blockquote><p>Deze workshop is super leuk!</p></blockquote>
+                    <p class="review-door">Door: Sasha</p>
+                </li>
             </ul>
             <p class="review-leeg">Er zijn nog geen reviews. Heeft u deze workshop gedaan? Laat dan als eerste een review achter!</p>
 
             <form class="review-formulier" novalidate>
                 <h3>Schrijf een review</h3>
-                <fieldset class="sterren-kiezer" aria-describedby="r-sterren-fout">
-                    <legend>Uw beoordeling</legend>
-                    <div class="sterren-invoer">
-                        <input type="radio" id="r-ster-1" name="sterren" value="1"><label for="r-ster-1"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">1 ster</span></label>
-                        <input type="radio" id="r-ster-2" name="sterren" value="2"><label for="r-ster-2"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">2 sterren</span></label>
-                        <input type="radio" id="r-ster-3" name="sterren" value="3"><label for="r-ster-3"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">3 sterren</span></label>
-                        <input type="radio" id="r-ster-4" name="sterren" value="4"><label for="r-ster-4"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">4 sterren</span></label>
-                        <input type="radio" id="r-ster-5" name="sterren" value="5"><label for="r-ster-5"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">5 sterren</span></label>
-                    </div>
-                    <p class="fout" id="r-sterren-fout" hidden></p>
-                </fieldset>
+                <div class="sterren-kiezers">
+                    <fieldset class="sterren-kiezer" data-naam="beleving" aria-describedby="r-beleving-fout">
+                        <legend>Beleving</legend>
+                        <div class="sterren-invoer">
+                            <input type="radio" id="r-beleving-1" name="beleving" value="1"><label for="r-beleving-1"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">1 ster</span></label>
+                            <input type="radio" id="r-beleving-2" name="beleving" value="2"><label for="r-beleving-2"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">2 sterren</span></label>
+                            <input type="radio" id="r-beleving-3" name="beleving" value="3"><label for="r-beleving-3"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">3 sterren</span></label>
+                            <input type="radio" id="r-beleving-4" name="beleving" value="4"><label for="r-beleving-4"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">4 sterren</span></label>
+                            <input type="radio" id="r-beleving-5" name="beleving" value="5"><label for="r-beleving-5"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">5 sterren</span></label>
+                        </div>
+                        <p class="fout" id="r-beleving-fout" hidden></p>
+                    </fieldset>
+                    <fieldset class="sterren-kiezer" data-naam="begeleiding" aria-describedby="r-begeleiding-fout">
+                        <legend>Begeleiding</legend>
+                        <div class="sterren-invoer">
+                            <input type="radio" id="r-begeleiding-1" name="begeleiding" value="1"><label for="r-begeleiding-1"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">1 ster</span></label>
+                            <input type="radio" id="r-begeleiding-2" name="begeleiding" value="2"><label for="r-begeleiding-2"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">2 sterren</span></label>
+                            <input type="radio" id="r-begeleiding-3" name="begeleiding" value="3"><label for="r-begeleiding-3"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">3 sterren</span></label>
+                            <input type="radio" id="r-begeleiding-4" name="begeleiding" value="4"><label for="r-begeleiding-4"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">4 sterren</span></label>
+                            <input type="radio" id="r-begeleiding-5" name="begeleiding" value="5"><label for="r-begeleiding-5"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">5 sterren</span></label>
+                        </div>
+                        <p class="fout" id="r-begeleiding-fout" hidden></p>
+                    </fieldset>
+                    <fieldset class="sterren-kiezer" data-naam="prijs" aria-describedby="r-prijs-fout">
+                        <legend>Prijs/kwaliteit</legend>
+                        <div class="sterren-invoer">
+                            <input type="radio" id="r-prijs-1" name="prijs" value="1"><label for="r-prijs-1"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">1 ster</span></label>
+                            <input type="radio" id="r-prijs-2" name="prijs" value="2"><label for="r-prijs-2"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">2 sterren</span></label>
+                            <input type="radio" id="r-prijs-3" name="prijs" value="3"><label for="r-prijs-3"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">3 sterren</span></label>
+                            <input type="radio" id="r-prijs-4" name="prijs" value="4"><label for="r-prijs-4"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">4 sterren</span></label>
+                            <input type="radio" id="r-prijs-5" name="prijs" value="5"><label for="r-prijs-5"><img src="images/iconen/ster.svg" alt="" width="12" height="12"><span class="visueel-verborgen">5 sterren</span></label>
+                        </div>
+                        <p class="fout" id="r-prijs-fout" hidden></p>
+                    </fieldset>
+                </div>
+                <div class="veld">
+                    <label for="r-titel">Titel <span class="optioneel">(optioneel)</span></label>
+                    <input type="text" id="r-titel" name="titel" maxlength="80" placeholder="Bijvoorbeeld: Heerlijke middag">
+                </div>
                 <div class="veld">
                     <label for="r-naam">Uw naam</label>
                     <input type="text" id="r-naam" name="naam" autocomplete="name" maxlength="80" required aria-describedby="r-naam-fout">
@@ -267,8 +304,8 @@
 
     <script src="https://forminit.com/sdk/v1/forminit.js"></script>
 
-    <script src="site.js?v=20261217-3"></script>
-    <script src="reserveer.js?v=20261217-3"></script>
-    <script src="reviews.js?v=20261217-3"></script>
+    <script src="site.js?v=20261217-5"></script>
+    <script src="reserveer.js?v=20261217-5"></script>
+    <script src="reviews.js?v=20261217-5"></script>
 </body>
 </html>
