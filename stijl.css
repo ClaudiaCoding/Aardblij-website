@@ -401,16 +401,17 @@ section { padding: 80px 60px; }
 
 .workshop-link:hover { background-color: #1f3810; }
 
-/* Workshopspagina: de hele kaart is klikbaar. De knop "Meer informatie"
-   ligt onzichtbaar over de hele kaart heen; de knop zelf ziet er hetzelfde uit. */
-.workshops-section .workshop-card { position: relative; }
-.workshops-section .workshop-link::after {
+/* Workshopkaarten (homepage en workshopspagina): de hele kaart is klikbaar.
+   De knop "Meer informatie" ligt onzichtbaar over de hele kaart heen;
+   de knop zelf ziet er hetzelfde uit. */
+.workshop-card { position: relative; }
+.workshop-link::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
 }
-.workshops-section .workshop-card:hover .workshop-link { background-color: #1f3810; }
+.workshop-card:hover .workshop-link { background-color: #1f3810; }
 
 /* Uitlichtkader met groene streep */
 .highlight-box {
