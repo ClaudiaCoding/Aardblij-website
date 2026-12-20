@@ -1,0 +1,172 @@
+/* =========================================================
+   Aardblij Workshops · basisstijl voor social media en drukwerk
+   Kleuren uit de huisstijl (huisstijl.html), letter en vlakken uit
+   de Instagram-carrousel 'even voorstellen' (instagram/even-voorstellen).
+   Gebruik: <link rel="stylesheet" href="../tools/media/basis.css">
+   ========================================================= */
+
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 200 1000;
+    src: url(fonts/nunito-latin.woff2) format('woff2');
+}
+
+:root {
+    --groen: #2d5016;
+    --groen-donker: #1f3810;
+    --wit: #ffffff;
+    --zwart: #000000;
+    --tekst: #555555;
+    --tekst-licht: #666666;
+    --lijn: #e0e0e0;
+    --vlak: #f3f6ee;          /* lichtgroene kaartjes in de carrousel */
+    --room: #f4ecdc;
+    --room-licht: #fffaf0;
+    --room-donker: #e9dcc3;
+    --roze-licht: #fff4f2;    /* kader 'hapje en drankje' */
+    --roze-rand: #f3c9c3;
+    --rood: #9b2c1f;
+    --font: 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: var(--wit); }
+
+/* Eén canvas per bestand. Maat staat in de klasse; render.js leest die. */
+.canvas {
+    position: relative;
+    overflow: hidden;
+    background: var(--wit);
+    color: var(--zwart);
+    font-family: var(--font);
+    padding: 110px 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+}
+.vierkant  { width: 1080px; height: 1080px; }   /* Instagram-post 1:1 */
+.staand    { width: 1080px; height: 1350px; }   /* Instagram-post 4:5 (meeste ruimte in de feed) */
+.story     { width: 1080px; height: 1920px; padding-block: 250px; } /* Story / Reel, veilige zone boven en onder */
+.deel      { width: 1200px; height: 630px; padding: 60px; }         /* Facebook / LinkedIn / deelafbeelding */
+
+.canvas.op-groen { background: var(--groen); color: var(--wit); }
+.canvas.op-room  { background: radial-gradient(circle at 40% 35%, var(--room-licht) 0%, var(--room) 65%, var(--room-donker) 100%); }
+
+/* Tekst */
+.titel {
+    color: var(--groen);
+    font-weight: 900;
+    font-size: 120px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.op-groen .titel { color: var(--wit); }
+.titel.klein { font-size: 92px; }
+.intro {
+    font-size: 38px;
+    line-height: 1.45;
+    color: var(--tekst);
+    max-width: 24ch;
+    text-wrap: balance;
+}
+.intro strong { color: var(--groen); font-weight: 800; }
+.op-groen .intro { color: var(--lijn); }
+
+/* Lijst met kaartjes (zoals 'wat wij doen') */
+.lijst { list-style: none; display: grid; gap: 20px; width: 100%; max-width: 820px; }
+.lijst li {
+    background: var(--vlak);
+    border-radius: 20px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    text-align: left;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--groen);
+}
+
+/* Raster met tegels (zoals 'waar?' en 'perfect voor') */
+.tegels { display: grid; grid-template-columns: repeat(var(--kolommen, 2), 1fr); gap: 20px; width: 100%; }
+.tegels > div {
+    background: var(--vlak);
+    border-radius: 24px;
+    padding: 34px 22px;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--groen);
+}
+
+/* Roze kader voor een opvallende mededeling */
+.kader {
+    background: var(--roze-licht);
+    border: 3px solid var(--roze-rand);
+    border-radius: 22px;
+    padding: 24px 32px;
+    color: var(--rood);
+    font-size: 32px;
+    font-weight: 700;
+    text-align: left;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+/* Knop / webadres */
+.knop {
+    background: var(--groen);
+    color: var(--wit);
+    border-radius: 22px;
+    padding: 26px 48px;
+    font-size: 58px;
+    font-weight: 900;
+}
+.op-groen .knop { background: var(--wit); color: var(--groen); }
+
+/* Pixel-iconen en de aardbei: altijd scherp vergroten */
+.icoon { width: 64px; height: 64px; image-rendering: pixelated; flex-shrink: 0; }
+.tegels .icoon { width: 84px; height: 84px; }
+.aardbei { width: 300px; height: 300px; image-rendering: pixelated; }
+
+/* Merknaam onder het beeld */
+.merk { display: grid; gap: 6px; }
+.merk strong { font-size: 44px; font-weight: 800; color: var(--groen); }
+.merk span { font-size: 32px; color: var(--tekst-licht); }
+.op-groen .merk strong { color: var(--wit); }
+.op-groen .merk span { color: var(--lijn); }
+
+/* Paginanummer en pijl onderaan een carrousel */
+.voet {
+    position: absolute;
+    left: 0; right: 0; bottom: 56px;
+    display: flex;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #999;
+}
+.voet .pijl { position: absolute; right: 80px; color: var(--groen); font-size: 44px; line-height: 0.7; }
+
+/* Foto van rand tot rand, met tekst op een zachte donkere overgang */
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.canvas.met-foto { justify-content: flex-end; color: var(--wit); }
+.canvas.met-foto::after {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.6) 100%);
+}
+.canvas.met-foto > :not(.foto) { position: relative; z-index: 1; }
+.canvas.met-foto .titel { color: var(--wit); }
+.canvas.met-foto .intro { color: var(--wit); }
+
+.opvul { flex: 1; }
