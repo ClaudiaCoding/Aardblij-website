@@ -31,7 +31,7 @@ K5="eq=gamma=1.087:saturation=1.08"   # foto: kat onder de tafel
 #  2 lijmen                          2,5 s
 #  3 foto: bijna klaar               1,5 s
 #  4 de krans voor het gezicht       1,5 s
-#  5 foto: kat onder de tafel        1,5 s (uitgesneden, minder huis in beeld)
+#  5 foto: kat onder de tafel        2,5 s (uitgesneden, minder huis in beeld)
 #  6 slot op bosgroen               10,0 s
 ffmpeg -v error -stats -y \
   -ss 0.5 -t 1.7 -i "$BRON/IMG_1628.MP4" \
@@ -49,7 +49,7 @@ ffmpeg -v error -stats -y \
     [2:v]$V,$K2[s2];
     [3:v]$(still 45),$K3[s3];
     [4:v]$V,$K4[s4];
-    [5:v]crop=956:1700:330:300,$(still 45),$K5[s5];
+    [5:v]crop=956:1700:330:300,$(still 75),$K5[s5];
     [6:v]$V[s6];
     [s0][s1][s2][s3][s4][s5][s6]concat=n=7:v=1:a=0,format=yuv420p[uit]
   " \
