@@ -3,7 +3,7 @@
 #
 # Bron: de map met IMG_1628/1642/1658/1660.MP4, IMG_1649.JPEG en kat-tafel.jpg
 # Gebruik (vanuit de hoofdmap van de site):
-#   node tools/media/render.js instagram/kerst-reel/lagen.html      # tekstlagen titel.png en slot.png
+#   node tools/media/render.js instagram/kerst-reel/lagen.html      # lagen titel.png, slot-basis.png en ster.png
 #   bash instagram/kerst-reel/maak-reel.sh "/pad/naar/iCloud Photos"  # map met de IMG_....MP4/JPEG
 #
 # Uitkomst: instagram/kerst-reel/kerst-reel.mp4 (geen geluid, geen metadata).
@@ -15,6 +15,15 @@ UIT="$HIER/kerst-reel.mp4"
 V="scale=1080:1920:flags=lanczos,setsar=1,fps=30,format=yuv420p"
 # Stilstaande foto: bijsnijden tot 9:16 en snel iets inzoomen ($1 = aantal beelden bij 30 fps)
 still() { echo "scale=-2:3840:flags=lanczos,crop=2160:3840,zoompan=z='1+0.0015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=$1:s=1080x1920:fps=30,setsar=1,format=yuv420p"; }
+
+# Twinkelend sterretje op het slot: ster.png (240 px, sterretje 192 px) wordt zacht groter en
+# kleiner (± 8%) en lichter en donkerder (60–100%), en dan verkleind tot 96 px zoals op het slot.
+# $1 = duur van één twinkeling (s), $2 = verschuiving zodat de twee sterretjes niet gelijk lopen.
+twinkel() {
+  local G="sin(2*PI*T/$1+$2)" K
+  K="(1+0.08*$G)"
+  echo "format=rgba,geq=r=242:g=194:b=48:a='alpha(120+(X-120)/$K\,120+(Y-120)/$K)*(0.8+0.2*$G)',scale=120:120:flags=lanczos"
+}
 
 # Kleur per shot: lichter (gemiddelde helderheid gelijk getrokken) en iets meer verzadiging,
 # zodat alle shots even licht en even kleurrijk ogen. Het slot blijft zoals het is.
@@ -40,8 +49,9 @@ ffmpeg -v error -stats -y \
   -i "$BRON/IMG_1649.JPEG" \
   -ss 4.3 -t 1.5 -i "$BRON/IMG_1660.MP4" \
   -i "$BRON/kat-tafel.jpg" \
-  -loop 1 -framerate 30 -t 10.0 -i "$HIER/slot.png" \
+  -loop 1 -framerate 30 -t 10.0 -i "$HIER/slot-basis.png" \
   -loop 1 -framerate 30 -t 3.5 -i "$HIER/titel.png" \
+  -loop 1 -framerate 30 -t 10.0 -i "$HIER/ster.png" \
   -filter_complex "
     [7:v]format=rgba,fade=in:st=0:d=0.2:alpha=1[tt];
     [0:v]$V,$K0[s0];
@@ -50,7 +60,12 @@ ffmpeg -v error -stats -y \
     [3:v]$(still 45),$K3[s3];
     [4:v]$V,$K4[s4];
     [5:v]crop=956:1700:330:300,$(still 75),$K5[s5];
-    [6:v]$V[s6];
+    [8:v]split[st1][st2];
+    [st1]$(twinkel 1.6 0)[sa];
+    [st2]$(twinkel 2.1 1.5)[sb];
+    [6:v]$V[b6];
+    [b6][sa]overlay=702:302:format=auto[b7];
+    [b7][sb]overlay=248:606:format=auto,format=yuv420p[s6];
     [s0][s1][s2][s3][s4][s5][s6]concat=n=7:v=1:a=0,format=yuv420p[uit]
   " \
   -map "[uit]" -an -map_metadata -1 -map_chapters -1 \

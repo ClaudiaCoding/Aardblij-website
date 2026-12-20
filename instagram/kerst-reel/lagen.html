@@ -22,21 +22,26 @@
   #titel .van { color: var(--wit); font-size: 50px; font-weight: 800; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
 
   /* Laag 2: slot op bosgroen, zoals de deelafbeelding */
-  #slot { justify-content: center; gap: 44px; padding-bottom: 380px; padding-top: 240px; }
-  #slot .cirkel {
+  #slot , #slot-basis { justify-content: center; gap: 44px; padding-bottom: 380px; padding-top: 240px; }
+  #slot .cirkel , #slot-basis .cirkel {
     width: 400px; height: 400px; border-radius: 50%;
     background: radial-gradient(circle at 40% 35%, var(--room-licht) 0%, var(--room) 65%, var(--room-donker) 100%);
     display: grid; place-items: center;
   }
-  #slot .cirkel .aardbei { width: 270px; height: 270px; }
-  #slot .titel { font-size: 150px; line-height: .95; }
-  #slot .cirkel { position: relative; }
-  #slot .cirkel .icoon { position: absolute; width: 96px; height: 96px; }
-  #slot .ster-1 { top: -10px; right: -70px; }
-  #slot .ster-2 { bottom: 10px; left: -80px; width: 72px; height: 72px; }
-  #slot .wens { font-size: 46px; line-height: 1.35; color: var(--lijn); font-weight: 600; max-width: 20ch; }
-  #slot .merk strong { font-size: 52px; }
-  #slot .knop { font-size: 56px; }
+  #slot .cirkel .aardbei , #slot-basis .cirkel .aardbei { width: 270px; height: 270px; }
+  #slot .titel , #slot-basis .titel { font-size: 150px; line-height: .95; }
+  #slot .cirkel , #slot-basis .cirkel { position: relative; }
+  #slot .cirkel .icoon , #slot-basis .cirkel .icoon { position: absolute; width: 96px; height: 96px; }
+  #slot .ster-1 , #slot-basis .ster-1 { top: -10px; right: -70px; }
+  #slot .ster-2 , #slot-basis .ster-2 { bottom: 10px; left: -80px; width: 72px; height: 72px; }
+  /* Slot zonder sterretjes: die worden in de video los en bewegend toegevoegd (maak-reel.sh) */
+  #slot-basis .ster-1, #slot-basis .ster-2 { visibility: hidden; }
+  /* Eén sterretje op dubbele grootte (met ruimte eromheen), om in de video te laten twinkelen */
+  #ster { width: 240px; height: 240px; padding: 0; display: grid; place-items: center; }
+  #ster .icoon { width: 192px; height: 192px; }
+  #slot .wens, #slot-basis .wens { font-size: 46px; line-height: 1.35; color: var(--lijn); font-weight: 600; max-width: 20ch; }
+  #slot .merk strong , #slot-basis .merk strong { font-size: 52px; }
+  #slot .knop , #slot-basis .knop { font-size: 56px; }
 </style>
 </head>
 <body>
@@ -56,6 +61,21 @@
   <h2 class="titel">merry christmas</h2>
   <p class="wens">Fijne feestdagen en een creatief nieuwjaar gewenst!</p>
   <div class="knop">aardblijworkshops.nl</div>
+</section>
+
+<section class="canvas story op-groen" id="slot-basis">
+  <div class="cirkel">
+    <img class="aardbei" src="../../images/aardbei.png" alt="">
+    <img class="icoon ster-1" src="../../images/iconen/sterretjes.svg" alt="">
+    <img class="icoon ster-2" src="../../images/iconen/sterretjes.svg" alt="">
+  </div>
+  <h2 class="titel">merry christmas</h2>
+  <p class="wens">Fijne feestdagen en een creatief nieuwjaar gewenst!</p>
+  <div class="knop">aardblijworkshops.nl</div>
+</section>
+
+<section class="canvas transparant" id="ster">
+  <img class="icoon" src="../../images/iconen/sterretjes.svg" alt="">
 </section>
 
 </body>
