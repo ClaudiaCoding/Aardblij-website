@@ -16,6 +16,15 @@ V="scale=1080:1920:flags=lanczos,setsar=1,fps=30,format=yuv420p"
 # Stilstaande foto: bijsnijden tot 9:16 en snel iets inzoomen ($1 = aantal beelden bij 30 fps)
 still() { echo "scale=-2:3840:flags=lanczos,crop=2160:3840,zoompan=z='1+0.0015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=$1:s=1080x1920:fps=30,setsar=1,format=yuv420p"; }
 
+# Kleur per shot: lichter (gemiddelde helderheid gelijk getrokken) en iets meer verzadiging,
+# zodat alle shots even licht en even kleurrijk ogen. Het slot blijft zoals het is.
+K0="eq=gamma=1.127:saturation=1.25"   # kat tussen het lint
+K1="eq=gamma=1.181:saturation=1.05"   # kerstballen
+K2="eq=gamma=1.224:saturation=1.20"   # lijmen
+K3="eq=gamma=1.216:saturation=1.12"   # foto: bijna klaar
+K4="eq=gamma=1.228:saturation=1.18"   # krans voor het gezicht
+K5="eq=gamma=1.087:saturation=1.08"   # foto: kat onder de tafel
+
 # Volgorde en duur (harde cuts)
 #  0 kat tussen het lint             1,7 s
 #  1 kerstballen dichtbij + titel    3,5 s
@@ -35,12 +44,12 @@ ffmpeg -v error -stats -y \
   -loop 1 -framerate 30 -t 3.5 -i "$HIER/titel.png" \
   -filter_complex "
     [7:v]format=rgba,fade=in:st=0:d=0.2:alpha=1[tt];
-    [0:v]$V[s0];
-    [1:v]$V[a1];[a1][tt]overlay=format=auto:shortest=1,format=yuv420p[s1];
-    [2:v]$V[s2];
-    [3:v]$(still 45)[s3];
-    [4:v]$V[s4];
-    [5:v]crop=956:1700:330:300,$(still 45)[s5];
+    [0:v]$V,$K0[s0];
+    [1:v]$V,$K1[a1];[a1][tt]overlay=format=auto:shortest=1,format=yuv420p[s1];
+    [2:v]$V,$K2[s2];
+    [3:v]$(still 45),$K3[s3];
+    [4:v]$V,$K4[s4];
+    [5:v]crop=956:1700:330:300,$(still 45),$K5[s5];
     [6:v]$V[s6];
     [s0][s1][s2][s3][s4][s5][s6]concat=n=7:v=1:a=0,format=yuv420p[uit]
   " \
