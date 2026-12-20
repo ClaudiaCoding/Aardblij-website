@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Aardblij Workshops · kerst-reel (1080 × 1920, 30 fps, zonder geluid)
 #
+# Bron: de map met IMG_1628/1642/1658/1660.MP4, IMG_1649.JPEG en kat-tafel.jpg
 # Gebruik (vanuit de hoofdmap van de site):
 #   node tools/media/render.js instagram/kerst-reel/lagen.html      # tekstlagen titel.png en slot.png
 #   bash instagram/kerst-reel/maak-reel.sh "/pad/naar/iCloud Photos"  # map met de IMG_....MP4/JPEG
@@ -21,7 +22,7 @@ still() { echo "scale=-2:3840:flags=lanczos,crop=2160:3840,zoompan=z='1+0.0015*o
 #  2 lijmen                          2,5 s
 #  3 foto: bijna klaar               1,5 s
 #  4 de krans voor het gezicht       1,5 s
-#  5 foto: krans in de vensterbank   1,5 s
+#  5 foto: kat onder de tafel        1,5 s (uitgesneden, minder huis in beeld)
 #  6 slot op bosgroen               10,0 s
 ffmpeg -v error -stats -y \
   -ss 0.5 -t 1.7 -i "$BRON/IMG_1628.MP4" \
@@ -29,7 +30,7 @@ ffmpeg -v error -stats -y \
   -ss 1.0 -t 2.5 -i "$BRON/IMG_1642.MP4" \
   -i "$BRON/IMG_1649.JPEG" \
   -ss 4.3 -t 1.5 -i "$BRON/IMG_1660.MP4" \
-  -i "$BRON/IMG_1641.JPEG" \
+  -i "$BRON/kat-tafel.jpg" \
   -loop 1 -framerate 30 -t 10.0 -i "$HIER/slot.png" \
   -loop 1 -framerate 30 -t 3.5 -i "$HIER/titel.png" \
   -filter_complex "
@@ -39,7 +40,7 @@ ffmpeg -v error -stats -y \
     [2:v]$V[s2];
     [3:v]$(still 45)[s3];
     [4:v]$V[s4];
-    [5:v]$(still 45)[s5];
+    [5:v]crop=956:1700:330:300,$(still 45)[s5];
     [6:v]$V[s6];
     [s0][s1][s2][s3][s4][s5][s6]concat=n=7:v=1:a=0,format=yuv420p[uit]
   " \
