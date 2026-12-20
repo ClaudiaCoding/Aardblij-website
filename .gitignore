@@ -1,0 +1,3 @@
+# Reels en bronvideo's horen niet in de site (groot, en met mensen erop)
+instagram/**/*.mp4
+instagram/**/*.mov
