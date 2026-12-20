@@ -53,6 +53,7 @@ html, body { background: var(--wit); }
 .story     { width: 1080px; height: 1920px; padding-block: 250px; } /* Story / Reel, veilige zone boven en onder */
 .deel      { width: 1200px; height: 630px; padding: 60px; }         /* Facebook / LinkedIn / deelafbeelding */
 
+.canvas.transparant { background: transparent; }  /* tekstlaag over video */
 .canvas.op-groen { background: var(--groen); color: var(--wit); }
 .canvas.op-room  { background: radial-gradient(circle at 40% 35%, var(--room-licht) 0%, var(--room) 65%, var(--room-donker) 100%); }
 

@@ -16,6 +16,7 @@ in HTML opgemaakt en met `render.js` omgezet naar PNG of JPG.
 | `images/iconen/*.svg` | Pixel-iconen 12 × 12. Nieuw icoon: `tools/pixel-iconen.txt` en `python3 tools/pixelicoon.py`. |
 | `images/*.jpg` | Echte workshopfoto's. |
 | `instagram/` | Gemaakte posts, één map per post of carrousel. |
+| `instagram/kerst-reel/` | Voorbeeld van een reel: tekstlagen (`lagen.html`) en montage met ffmpeg (`maak-reel.sh`). |
 
 ## Werkwijze
 
@@ -29,6 +30,14 @@ in HTML opgemaakt en met `render.js` omgezet naar PNG of JPG.
    ```
 
    Met een foto erin: voeg `--jpg` toe, dan blijft het bestand klein.
+   Een canvas met de klasse `transparant` wordt een PNG zonder achtergrond, om over video te leggen.
+
+## Reels
+
+Reels zijn 1080 × 1920, 30 fps. Houd tekst tussen ongeveer 300 px en 1500 px van boven:
+daarboven en daaronder legt Instagram knoppen en tekst over de video. Haal geluid en metadata
+eraf (`-an -map_metadata -1`). De video zelf staat niet in de repo (groot, en met mensen erop);
+bewaar de bronvideo's en de reel buiten de site.
 
 ## Regels voor media
 

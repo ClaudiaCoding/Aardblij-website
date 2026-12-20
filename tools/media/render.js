@@ -11,6 +11,8 @@
 
   De bestanden komen naast het HTML-bestand: 1.png, 2.png, ...
   Een canvas met id="omslag" wordt omslag.png.
+  Een canvas met de klasse "transparant" wordt een PNG zonder achtergrond:
+  een tekstlaag om over video te leggen (zie instagram/kerst-reel).
 */
 const path = require('path');
 const fs = require('fs');
@@ -36,9 +38,13 @@ const { chromium } = require('playwright');
   for (const blok of blokken) {
     nr++;
     const id = await blok.getAttribute('id');
-    const naam = (id || String(nr)) + (jpg ? '.jpg' : '.png');
+    const doorzichtig = await blok.evaluate(el => el.classList.contains('transparant'));
+    const alsJpg = jpg && !doorzichtig;
+    const naam = (id || String(nr)) + (alsJpg ? '.jpg' : '.png');
     const uit = path.join(map, naam);
-    await blok.screenshot(jpg ? { path: uit, type: 'jpeg', quality: 88 } : { path: uit });
+    if (doorzichtig) await page.addStyleTag({ content: 'html, body { background: transparent !important; }' });
+    if (alsJpg) await blok.screenshot({ path: uit, type: 'jpeg', quality: 88 });
+    else await blok.screenshot({ path: uit, omitBackground: doorzichtig });
     const kb = Math.round(fs.statSync(uit).size / 1024);
     const box = await blok.boundingBox();
     console.log(`${path.relative(process.cwd(), uit)}  ${Math.round(box.width)}×${Math.round(box.height)}  ${kb} KB`);
