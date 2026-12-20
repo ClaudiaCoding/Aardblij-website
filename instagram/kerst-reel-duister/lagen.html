@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Aardblij · kerst-reel in duistere anime-stijl · tekstlagen</title>
+<link rel="stylesheet" href="../../tools/media/basis.css">
+<style>
+  /* Een knipoog naar duistere anime-thrillers: zwart, wit, bloedrood, gotische letters.
+     Eigen teksten en beeld; geen logo's, namen of teksten uit een bestaande serie. */
+  @font-face { font-family: 'Gotisch'; src: url(../../tools/media/fonts/unifraktur-maguntia.woff2) format('woff2'); }
+  @font-face { font-family: 'Klassiek'; font-weight: 500 700; src: url(../../tools/media/fonts/cormorant-garamond.woff2) format('woff2'); }
+  @font-face { font-family: 'Klassiek'; font-style: italic; src: url(../../tools/media/fonts/cormorant-garamond-italic.woff2) format('woff2'); }
+
+  :root { --bloed: #c4161c; --nacht: #050506; }
+  body { display: grid; gap: 40px; padding: 40px; background: #555; justify-content: center; }
+
+  .canvas { font-family: 'Klassiek', serif; color: #fff; }
+  .gotisch { font-family: 'Gotisch', serif; font-weight: 400; }
+  .rood { color: var(--bloed); }
+  .schaduw { text-shadow: 0 0 18px rgba(0,0,0,.95), 0 0 40px rgba(0,0,0,.8); }
+  .gloed { text-shadow: 0 0 22px rgba(196,22,28,.85), 0 0 60px rgba(196,22,28,.55), 0 4px 18px rgba(0,0,0,.9); }
+
+  /* Zwarte kaart met een regel */
+  .kaart { background: radial-gradient(ellipse 70% 45% at 50% 48%, #1a0607 0%, var(--nacht) 70%); justify-content: center; gap: 46px; }
+  .kaart .nummer { font-size: 110px; line-height: 1; }
+  .kaart .lijn { width: 420px; height: 3px; background: linear-gradient(90deg, transparent, var(--bloed), transparent); }
+  .kaart .regel { font-size: 78px; line-height: 1.18; font-weight: 500; max-width: 15ch; text-wrap: balance; }
+
+  /* Ondertitel in het midden-onder van het beeld (binnen de veilige zone) */
+  .onder { justify-content: flex-end; padding-bottom: 470px; gap: 14px;
+           background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.75) 66%, rgba(0,0,0,.75) 80%, rgba(0,0,0,0) 92%); }
+  .onder .nummer { font-size: 72px; line-height: 1; }
+  .onder .regel { font-size: 66px; line-height: 1.15; font-weight: 600; max-width: 17ch; text-wrap: balance; }
+  .onder .regel.cursief { font-style: italic; font-weight: 500; font-size: 76px; }
+
+  /* Titel over de kerstballen */
+  #titel { justify-content: center; gap: 24px; background: radial-gradient(ellipse 80% 30% at 50% 48%, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,0) 100%); }
+  #titel .groot { font-size: 200px; line-height: .9; }
+  #titel .van { font-size: 58px; font-style: italic; font-weight: 500; }
+
+  /* Slot */
+  #slot-basis { background: radial-gradient(ellipse 65% 40% at 50% 36%, #2a0708 0%, #0d0304 55%, var(--nacht) 100%);
+                justify-content: center; gap: 34px; padding-top: 220px; padding-bottom: 380px; }
+  #slot-basis .aardbei { width: 330px; height: 330px; filter: drop-shadow(0 0 30px rgba(196,22,28,.75)) drop-shadow(0 0 80px rgba(196,22,28,.45)); }
+  #slot-basis .groot { font-size: 180px; line-height: .9; }
+  #slot-basis .wens { font-size: 54px; font-style: italic; font-weight: 500; color: #ddd; }
+  #slot-basis .merk { font-size: 50px; font-weight: 700; letter-spacing: .28em; text-shadow: 0 0 24px rgba(196,22,28,.6); }
+  #slot-basis .adres { font-size: 50px; font-weight: 600; letter-spacing: .04em; border: 2px solid var(--bloed); padding: 14px 40px; border-radius: 4px; }
+  /* De twee sterretjes rond de aardbei komen in de video erbij (maak-reel.sh) */
+</style>
+</head>
+<body>
+
+<section class="canvas story kaart" id="regel1">
+  <p class="nummer gotisch rood gloed">Eerste regel</p>
+  <div class="lijn"></div>
+  <p class="regel">Wie één kerstbal oppakt, kan nooit meer stoppen.</p>
+</section>
+
+<section class="canvas story transparant" id="titel">
+  <p class="groot gotisch gloed">Merry Christmas</p>
+  <p class="van schaduw">van Aardblij Workshops</p>
+</section>
+
+<section class="canvas story transparant onder" id="regel2">
+  <p class="nummer gotisch gloed">Tweede regel</p>
+  <p class="regel schaduw">Wat gelijmd is, blijft gelijmd.</p>
+</section>
+
+<section class="canvas story transparant onder" id="plan">
+  <p class="regel cursief schaduw">Alles gaat volgens plan.</p>
+</section>
+
+<section class="canvas story transparant onder" id="getuige">
+  <p class="regel cursief schaduw">De getuige zag alles.</p>
+</section>
+
+<section class="canvas story" id="slot-basis">
+  <img class="aardbei" src="../../images/aardbei.png" alt="">
+  <p class="groot gotisch gloed">Merry Christmas</p>
+  <p class="wens">Fijne feestdagen gewenst</p>
+  <p class="merk rood">AARDBLIJ WORKSHOPS</p>
+  <p class="adres">aardblijworkshops.nl</p>
+</section>
+
+</body>
+</html>
