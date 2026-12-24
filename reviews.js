@@ -91,7 +91,8 @@
         const tijd = review.querySelector('time[datetime]');
         if (tijd) {
             const [j, m, d] = tijd.getAttribute('datetime').split('-').map(Number);
-            const tekst = j && m && d ? geleden(new Date(j, m - 1, d)) : null;
+            // Alleen een maand bekend (datetime="2026-06")? Dan rekenen we vanaf het midden van die maand.
+            const tekst = j && m ? geleden(new Date(j, m - 1, d || 15)) : null;
             if (tekst) {
                 tijd.title = tijd.textContent;
                 tijd.textContent = tekst;
