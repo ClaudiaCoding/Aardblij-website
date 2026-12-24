@@ -50,7 +50,65 @@
     "highPrice": "750",
     "description": "Prijs per workshop voor de hele groep (1 tot 30 deelnemers), inclusief btw, exclusief eventuele reiskosten. Meer dan 30 deelnemers: op aanvraag.",
     "url": "https://aardblijworkshops.nl/prijzen"
-  }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 5.0,
+    "bestRating": 5,
+    "worstRating": 1,
+    "ratingCount": 3,
+    "reviewCount": 3
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Sasha"
+      },
+      "datePublished": "2026-12-17",
+      "reviewBody": "Deze workshop is super leuk!",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Ester"
+      },
+      "datePublished": "2026-12-04",
+      "reviewBody": "Er was veel aandacht voor onze wensen en petje af voor de persoonlijke begeleiding. Speciaal voor de kerst hebben wij heerlijke geurkaarsen kunnen maken met geuren zoals vanille en Oud.  Iedereen was erg blij met deze activiteit.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Anne-Marie"
+      },
+      "datePublished": "2026-10-17",
+      "reviewBody": "Voor een vriendinnenmiddag hebben we de workshop Cocktail Kaarsen Maken gedaan. Deze kaarsen ruiken verrukkelijk en de begeleiding was uitmuntend! Zeker een aanrader voor een gezellige middag met herfstig weer.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    }
+  ]
 }
     </script>
     <script type="application/ld+json">
@@ -211,7 +269,8 @@
                  <p class="review-datum"><time datetime="2026-12-17">17 december 2026</time></p>
                  <blockquote><p>Tekst van de review</p></blockquote>
              </li>
-             De sterren (1 tot 5), "… geleden", de volgorde (nieuwste bovenaan) en het gemiddelde regelt reviews.js. -->
+             De sterren (1 tot 5), "… geleden", de volgorde (nieuwste bovenaan) en het gemiddelde regelt reviews.js.
+             Draai daarna python3 tools/reviews.py: dat zet de reviews in de code voor zoekmachines en in llms.txt. -->
         <section class="reviews" id="reviews" data-reviews="Cocktail Kaarsen Maken" aria-labelledby="reviews-titel">
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
             <p class="review-gemiddelde" hidden></p>

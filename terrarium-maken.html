@@ -50,7 +50,49 @@
     "highPrice": "750",
     "description": "Prijs per workshop voor de hele groep (1 tot 30 deelnemers), inclusief btw, exclusief eventuele reiskosten. Meer dan 30 deelnemers: op aanvraag.",
     "url": "https://aardblijworkshops.nl/prijzen"
-  }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 5.0,
+    "bestRating": 5,
+    "worstRating": 1,
+    "ratingCount": 2,
+    "reviewCount": 2
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Andréa"
+      },
+      "datePublished": "2026-12-25",
+      "reviewBody": "Erg vriendelijke begeleiding en leuke resultaten. We vroegen of we een terrarium met een kersttintje konden maken en de begeleider is ons tegemoetgekomen. De communicatie vooraf was fijn.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Lieze"
+      },
+      "datePublished": "2026-11-25",
+      "reviewBody": "Ik zocht een ontspannende activiteit voor tussendoor tijdens ons vriendenweekend. Met de workshop hebben we rustig een klein landschapje kunnen maken.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    }
+  ]
 }
     </script>
     <script type="application/ld+json">
@@ -194,7 +236,8 @@
                  <p class="review-datum"><time datetime="2026-12-17">17 december 2026</time></p>
                  <blockquote><p>Tekst van de review</p></blockquote>
              </li>
-             De sterren (1 tot 5), "… geleden", de volgorde (nieuwste bovenaan) en het gemiddelde regelt reviews.js. -->
+             De sterren (1 tot 5), "… geleden", de volgorde (nieuwste bovenaan) en het gemiddelde regelt reviews.js.
+             Draai daarna python3 tools/reviews.py: dat zet de reviews in de code voor zoekmachines en in llms.txt. -->
         <section class="reviews" id="reviews" data-reviews="Terrarium Maken" aria-labelledby="reviews-titel">
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
             <p class="review-gemiddelde" hidden></p>
