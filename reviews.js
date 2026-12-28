@@ -105,6 +105,26 @@
     const datumVan = li => li.querySelector('time[datetime]')?.getAttribute('datetime') || '';
     [...lijst.children].sort((a, b) => datumVan(b).localeCompare(datumVan(a))).forEach(li => lijst.append(li));
 
+    // Eerst alleen de 3 nieuwste reviews; de rest achter de knop "Toon alle reviews".
+    // Zonder JavaScript (en voor zoekmachines) staan ze gewoon allemaal in de pagina.
+    const ZICHTBAAR = 3;
+    const verborgen = [...lijst.children].slice(ZICHTBAAR);
+    if (verborgen.length) {
+        verborgen.forEach(li => { li.hidden = true; });
+        const knop = document.createElement('button');
+        knop.type = 'button';
+        knop.className = 'review-meer';
+        knop.textContent = 'Toon alle reviews (' + lijst.children.length + ')';
+        knop.addEventListener('click', () => {
+            verborgen.forEach(li => { li.hidden = false; });
+            const eerste = verborgen[0];
+            eerste.tabIndex = -1;
+            eerste.focus({ preventScroll: true });
+            knop.remove();
+        });
+        lijst.after(knop);
+    }
+
     const gemiddeldeVak = sectie.querySelector('.review-gemiddelde');
     if (gemiddeldeVak && gemiddelden.length) {
         const gemiddelde = Math.round(gemiddelden.reduce((a, b) => a + b, 0) / gemiddelden.length * 10) / 10;

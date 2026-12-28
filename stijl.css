@@ -1167,6 +1167,22 @@ section { padding: 80px 60px; }
 /* Zolang er nog geen reviews zijn */
 .review-leeg { display: none; color: #555555; }
 .review-lijst:empty { display: none; }
+.review-meer {
+    display: block;
+    margin: 20px auto 0;
+    padding: 0.7rem 1.5rem;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2d5016;
+    background: #ffffff;
+    border: 1px solid #2d5016;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.review-meer:hover { background-color: #f1f5ee; }
+.review:focus { outline: none; }
 .review-lijst:empty + .review-leeg { display: block; margin-top: 12px; }
 
 /* Het formulier */
