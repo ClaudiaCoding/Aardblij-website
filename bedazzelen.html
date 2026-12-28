@@ -50,7 +50,65 @@
     "highPrice": "750",
     "description": "Prijs per workshop voor de hele groep (1 tot 30 deelnemers), inclusief btw, exclusief eventuele reiskosten. Meer dan 30 deelnemers: op aanvraag.",
     "url": "https://aardblijworkshops.nl/prijzen"
-  }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.9,
+    "bestRating": 5,
+    "worstRating": 1,
+    "ratingCount": 3,
+    "reviewCount": 3
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Stefan"
+      },
+      "datePublished": "2026-08-08",
+      "reviewBody": "Dochter en vriendinnetjes hebben op het kinderfeestje hun petjes versierd. Vrolijke, geduldige begeleiding. Ik vind drie weken later nog steeds steentjes in de auto, dus een sterretje eraf, met een knipoog.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.7,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 4 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Amber"
+      },
+      "datePublished": "2026-04-18",
+      "reviewBody": "Met mijn verjaardag gedaan en iedereen was hyped! We hebben spijkerjasjes, telefoonhoesjes en zelfs een waterfles beplakt. Zoveel kleuren steentjes, je weet niet waar je moet beginnen haha",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Megan"
+      },
+      "datePublished": "2025-10-11",
+      "reviewBody": "Verslavend leuk! Dank jullie wel!",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    }
+  ]
 }
     </script>
     <script type="application/ld+json">
@@ -201,7 +259,23 @@
         <section class="reviews" id="reviews" data-reviews="Bedazzelen" aria-labelledby="reviews-titel">
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
             <p class="review-gemiddelde" hidden></p>
-            <ul class="review-lijst"></ul>
+            <ul class="review-lijst">
+                <li class="review" data-beleving="4" data-begeleiding="5" data-prijs="5">
+                    <h3 class="review-naam">Stefan</h3>
+                    <p class="review-datum"><time datetime="2026-08-08">8 augustus 2026</time></p>
+                    <blockquote><p>Dochter en vriendinnetjes hebben op het kinderfeestje hun petjes versierd. Vrolijke, geduldige begeleiding. Ik vind drie weken later nog steeds steentjes in de auto, dus een sterretje eraf, met een knipoog.</p></blockquote>
+                </li>
+                <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
+                    <h3 class="review-naam">Amber</h3>
+                    <p class="review-datum"><time datetime="2026-04-18">18 april 2026</time></p>
+                    <blockquote><p>Met mijn verjaardag gedaan en iedereen was hyped! We hebben spijkerjasjes, telefoonhoesjes en zelfs een waterfles beplakt. Zoveel kleuren steentjes, je weet niet waar je moet beginnen haha</p></blockquote>
+                </li>
+                <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
+                    <h3 class="review-naam">Megan</h3>
+                    <p class="review-datum"><time datetime="2025-10-11">11 oktober 2025</time></p>
+                    <blockquote><p>Verslavend leuk! Dank jullie wel!</p></blockquote>
+                </li>
+            </ul>
             <p class="review-leeg">Er zijn nog geen reviews. Heeft u deze workshop gedaan? Laat dan als eerste een review achter!</p>
 
             <form class="review-formulier" novalidate>

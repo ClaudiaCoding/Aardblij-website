@@ -53,13 +53,29 @@
   },
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": 5.0,
+    "ratingValue": 4.9,
     "bestRating": 5,
     "worstRating": 1,
-    "ratingCount": 1,
-    "reviewCount": 1
+    "ratingCount": 3,
+    "reviewCount": 3
   },
   "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Wilma"
+      },
+      "datePublished": "2026-09-12",
+      "reviewBody": "Een alleraardigste middag tussen de dieren. Vooraf ontving ik een duidelijke mail met wat ik aan moest trekken en waar ik kon parkeren, dat was erg prettig. De dame die ons begeleidde vertelde met veel liefde over de alpaca's en kende ze allemaal bij naam. Een klein puntje: het toilet is een flink eind lopen, en dat is voor oudere deelnemers niet ideaal.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.7,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 4 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
     {
       "@type": "Review",
       "author": {
@@ -68,6 +84,22 @@
       },
       "datePublished": "2026-06",
       "reviewBody": "Deze zomer zijn wij naar de Alpaca Farm geweest om te schilderen. Je kon de alpaca's schilderen of iets anders wat je leuk vond. Er waren ook babyalpaca's!",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Fleur"
+      },
+      "datePublished": "2025-08-10",
+      "reviewBody": "Tijdens onze vakantie spontaan geboekt en geen moment spijt gehad. Heerlijk rustig in het weiland zitten kliederen terwijl er een alpaca over je schouder meekijkt. Je komt helemaal tot rust.",
       "reviewRating": {
         "@type": "Rating",
         "ratingValue": 5.0,
@@ -212,10 +244,20 @@
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
             <p class="review-gemiddelde" hidden></p>
             <ul class="review-lijst">
+                <li class="review" data-beleving="5" data-begeleiding="4" data-prijs="5">
+                    <h3 class="review-naam">Wilma</h3>
+                    <p class="review-datum"><time datetime="2026-09-12">12 september 2026</time></p>
+                    <blockquote><p>Een alleraardigste middag tussen de dieren. Vooraf ontving ik een duidelijke mail met wat ik aan moest trekken en waar ik kon parkeren, dat was erg prettig. De dame die ons begeleidde vertelde met veel liefde over de alpaca's en kende ze allemaal bij naam. Een klein puntje: het toilet is een flink eind lopen, en dat is voor oudere deelnemers niet ideaal.</p></blockquote>
+                </li>
                 <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
                     <h3 class="review-naam">Fenna</h3>
                     <p class="review-datum"><time datetime="2026-06">juni 2026</time></p>
                     <blockquote><p>Deze zomer zijn wij naar de Alpaca Farm geweest om te schilderen. Je kon de alpaca's schilderen of iets anders wat je leuk vond. Er waren ook babyalpaca's!</p></blockquote>
+                </li>
+                <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
+                    <h3 class="review-naam">Fleur</h3>
+                    <p class="review-datum"><time datetime="2025-08-10">10 augustus 2025</time></p>
+                    <blockquote><p>Tijdens onze vakantie spontaan geboekt en geen moment spijt gehad. Heerlijk rustig in het weiland zitten kliederen terwijl er een alpaca over je schouder meekijkt. Je komt helemaal tot rust.</p></blockquote>
                 </li>
             </ul>
             <p class="review-leeg">Er zijn nog geen reviews. Heeft u deze workshop gedaan? Laat dan als eerste een review achter!</p>

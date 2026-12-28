@@ -50,7 +50,65 @@
     "highPrice": "750",
     "description": "Prijs per workshop voor de hele groep (1 tot 30 deelnemers), inclusief btw, exclusief eventuele reiskosten. Meer dan 30 deelnemers: op aanvraag.",
     "url": "https://aardblijworkshops.nl/prijzen"
-  }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.6,
+    "bestRating": 5,
+    "worstRating": 1,
+    "ratingCount": 3,
+    "reviewCount": 3
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Marieke"
+      },
+      "datePublished": "2026-10-31",
+      "reviewBody": "Prachtige herfstkleuren, de geur van natte bladeren en een gids die precies genoeg vertelt. Ik slaap er al de hele week beter van.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "William"
+      },
+      "datePublished": "2026-06-13",
+      "reviewBody": "Mooie wandeling met een deskundige gids. In het eerste stuk hoor je de snelweg wel duidelijk, en dat haalt je er een beetje uit. Vond het ook aan de prijs voor wat in feite een boswandeling is.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 3.7,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 4 van 5, begeleiding: 4 van 5, prijs/kwaliteit: 3 van 5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Jasper"
+      },
+      "datePublished": "2025-09-04",
+      "reviewBody": "Bedrijfsuitje met de afdeling verkoop, normaal gesproken een luidruchtig stel. Twee uur lang was iedereen stil, een wonder. Fijne gids die ook de grappenmakers op een aardige manier meekreeg.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5.0,
+        "bestRating": 5,
+        "worstRating": 1,
+        "ratingExplanation": "beleving: 5 van 5, begeleiding: 5 van 5, prijs/kwaliteit: 5 van 5"
+      }
+    }
+  ]
 }
     </script>
     <script type="application/ld+json">
@@ -198,7 +256,23 @@
         <section class="reviews" id="reviews" data-reviews="Bosbaden" aria-labelledby="reviews-titel">
             <h2 class="section-title" id="reviews-titel">Reviews</h2>
             <p class="review-gemiddelde" hidden></p>
-            <ul class="review-lijst"></ul>
+            <ul class="review-lijst">
+                <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
+                    <h3 class="review-naam">Marieke</h3>
+                    <p class="review-datum"><time datetime="2026-10-31">31 oktober 2026</time></p>
+                    <blockquote><p>Prachtige herfstkleuren, de geur van natte bladeren en een gids die precies genoeg vertelt. Ik slaap er al de hele week beter van.</p></blockquote>
+                </li>
+                <li class="review" data-beleving="4" data-begeleiding="4" data-prijs="3">
+                    <h3 class="review-naam">William</h3>
+                    <p class="review-datum"><time datetime="2026-06-13">13 juni 2026</time></p>
+                    <blockquote><p>Mooie wandeling met een deskundige gids. In het eerste stuk hoor je de snelweg wel duidelijk, en dat haalt je er een beetje uit. Vond het ook aan de prijs voor wat in feite een boswandeling is.</p></blockquote>
+                </li>
+                <li class="review" data-beleving="5" data-begeleiding="5" data-prijs="5">
+                    <h3 class="review-naam">Jasper</h3>
+                    <p class="review-datum"><time datetime="2025-09-04">4 september 2025</time></p>
+                    <blockquote><p>Bedrijfsuitje met de afdeling verkoop, normaal gesproken een luidruchtig stel. Twee uur lang was iedereen stil, een wonder. Fijne gids die ook de grappenmakers op een aardige manier meekreeg.</p></blockquote>
+                </li>
+            </ul>
             <p class="review-leeg">Er zijn nog geen reviews. Heeft u deze workshop gedaan? Laat dan als eerste een review achter!</p>
 
             <form class="review-formulier" novalidate>
