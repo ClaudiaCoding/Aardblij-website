@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Aanvraag ontvangen · Aardblij Workshops</title>
+    <!-- Bedankpagina: hier komt iedereen uit na het versturen van de Reserveer-pop-up of het offerteformulier.
+         Advertenties kunnen het aantal aanvragen tellen via dit adres: https://aardblijworkshops.nl/bedankt
+         Link daarom nergens op de site naar deze pagina, en zet hem niet in sitemap.xml (noindex). -->
+    <link rel="stylesheet" href="/stijl.css?v=20270102-1">
+    <meta name="theme-color" content="#2d5016">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/images/icoon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        /* Alleen voor deze pagina */
+        .bedankt {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .bedankt .inner { max-width: 640px; }
+        .bedankt .page-title { text-wrap: balance; }
+        .bedankt .bedankt-aardbei {
+            display: block;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 24px;
+        }
+        .bedankt .intro { margin: 16px auto 32px; }
+        .bedankt .terug { display: block; margin-top: 20px; color: #000000; }
+        .bedankt .terug:hover { color: #2d5016; }
+        @media (max-width: 480px) {
+            .bedankt .bedankt-aardbei { width: 104px; height: 104px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigatie -->
+    <nav>
+        <div class="logo"><a href="/" class="logo-home" title="Naar de homepage"><img src="/images/aardbei.png" alt="Aardblij Workshops, naar de homepage" class="logo-beeld" width="56" height="56"></a><a href="#top" class="logo-tekst" title="Terug naar boven">Aardblij Workshops</a></div>
+        <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/workshops">Workshops</a></li>
+                <li><a href="/prijzen">Prijzen</a></li>
+                <li><a href="/offerte">Offerte</a></li>
+                <li><a href="/faq">FAQ</a></li>
+            </ul>
+            <button type="button" class="cta-button" data-aanvraag>Reserveer</button>
+        </div>
+    </nav>
+
+    <main>
+
+    <section class="bedankt" id="top">
+        <div class="inner">
+            <img class="bedankt-aardbei" src="/images/aardbei.png" alt="" width="176" height="176">
+            <h1 class="page-title">Wij hebben uw aanvraag ontvangen</h1>
+            <div class="intro">
+                <p>Hartelijk dank voor uw aanvraag! Wij nemen zo snel mogelijk contact met u op om alles met u af te stemmen.</p>
+            </div>
+            <a href="/workshops" class="cta-button groot">Workshops Bekijken</a>
+            <a href="/" class="terug">of ga terug naar de homepage</a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Voettekst -->
+    <footer>
+        <p>&copy; 2026 Aardblij Workshops. Alle rechten voorbehouden.</p>
+        <div class="footer-links">
+            <a href="/privacybeleid">Privacybeleid</a>
+            <a href="/algemene-voorwaarden">Algemene Voorwaarden</a>
+            <a href="/contact">Contact</a>
+            <span>Instagram</span>
+        </div>
+    </footer>
+
+    <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+
+    <script src="/site.js?v=20270102-1"></script>
+    <script src="/reserveer.js?v=20270102-1"></script>
+</body>
+</html>

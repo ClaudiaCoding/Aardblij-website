@@ -288,11 +288,13 @@
         }, 6000);
     }
 
-    // Na versturen: formulier leegmaken, pop-up sluiten en bevestiging tonen
-    function afronden() {
+    // Na versturen: formulier leegmaken, pop-up sluiten en door naar de bedankpagina.
+    // Een robot krijgt alleen de melding, zodat hij niet als aanvraag meetelt.
+    function afronden(robot) {
         formulier.reset();
         sluitAanvraag();
-        toonBevestiging();
+        if (robot) toonBevestiging();
+        else window.AARDBLIJ.naarBedankt();
     }
 
     formulier.addEventListener('submit', async e => {
@@ -302,7 +304,7 @@
         if (!controleerAanvraag()) return;
 
         // Spamfilter: als dit verborgen veld is ingevuld, is het een robot
-        if (waarde('f-gotcha')) { afronden(); return; }
+        if (waarde('f-gotcha')) { afronden(true); return; }
 
         const fd = new FormData(formulier); // vóór de knop wordt uitgeschakeld
         window.AARDBLIJ.hernoem(fd, FORMINIT_NAMEN);

@@ -71,6 +71,12 @@ window.AARDBLIJ = {
         return { gelukt: true };
     },
 
+    /* Na een geslaagde aanvraag: door naar de bedankpagina. Elke aanvraag komt zo op
+       één adres uit, zodat advertenties ze kunnen tellen. Niet gebruiken voor reviews. */
+    naarBedankt() {
+        window.location.assign('/bedankt');
+    },
+
     /* Alle workshops, op één plek. Deze lijst vult de keuzelijst in
        de Reserveer-pop-up én in het offerteformulier.
        Nieuwe workshop? Zet hem hier erbij, dan staat hij in beide formulieren. */
